@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAN DAMGO — Creative Developer &amp; Architect</title>
+  <meta name="description" content="Editorial brutalist & avant-garde developer portfolio of Ian Damgo — Web Dev, Web App Dev, Desktop App Dev from Rodriguez, Rizal, Philippines." />
+
+  <!-- Expressive Typography: Syne, Instrument Serif, JetBrains Mono, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0C0C0E;
+      --bg-elevated: #141418;
+      --bg-card: #18181D;
+      --ink: #F4F1EA;
+      --ink-muted: #9B9890;
+      --line: rgba(244, 241, 234, 0.14);
+      --line-strong: rgba(244, 241, 234, 0.3);
+      --lime: #D2FF3F;
+      --orange: #FF4D29;
+      --font-display: 'Syne', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide native cursor on desktop devices with fine pointer */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, textarea, select, .draggable-sticker, .project-row {
+        cursor: none !important;
+      }
+    }
+
+    /* Subtle SVG Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Selection */
+    ::selection {
+      background: var(--lime);
+      color: var(--bg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+    /* =========================================
+       CUSTOM MAGNETIC CURSOR
+    ========================================= */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10000;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease;
+    }
+    .cursor-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--lime);
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(244, 241, 234, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--bg);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  background 0.25s ease,
+                  border-color 0.25s ease;
+    }
+    .cursor-ring.active {
+      width: 78px;
+      height: 78px;
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+    .cursor-ring.active-orange {
+      width: 78px;
+      height: 78px;
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--ink);
+    }
+    @media (hover: none) or (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    /* =========================================
+       1. CINEMATIC PRELOADER CURTAIN
+    ========================================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .preloader.done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .preloader-line-wrap {
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .preloader-line {
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.12s linear;
+    }
+    .preloader-count {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+    }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.15rem clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      mix-blend-mode: difference;
+      color: var(--ink);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 1px;
+      background: var(--lime);
+      transition: width 0.28s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-pill {
+      border: 1px solid rgba(244,241,234,0.45);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+    }
+    @media (max-width: 768px) {
+      .nav-links .hide-sm { display: none; }
+    }
+
+    /* Layout Helpers */
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================
+       2. KINETIC HERO
+    ========================================= */
+    .hero {
+      min-height: 100vh;
+      padding: clamp(6.5rem, 12vh, 9rem) 0 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.1rem;
+      margin-bottom: clamp(2rem, 5vh, 4rem);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lime);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 0 rgba(210, 255, 63, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(210, 255, 63, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(210, 255, 63, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(210, 255, 63, 0); }
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      z-index: 2;
+    }
+    .mask-line {
+      overflow: hidden;
+      display: block;
+    }
+    .mask-line > span {
+      display: block;
+      transform: translateY(115%);
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.hero-ready .mask-line > span {
+      transform: translateY(0%);
+    }
+    body.hero-ready .mask-line:nth-child(2) > span { transition-delay: 0.09s; }
+    body.hero-ready .mask-line:nth-child(3) > span { transition-delay: 0.18s; }
+    body.hero-ready .mask-line:nth-child(4) > span { transition-delay: 0.27s; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 9.2vw, 9.4rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+    .hero-title .serif-inline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: lowercase;
+      font-size: 1.08em;
+      color: var(--lime);
+      letter-spacing: -0.02em;
+      padding-right: 0.12em;
+    }
+    .hero-title .outline-text {
+      -webkit-text-stroke: 1.5px var(--ink);
+      color: transparent;
+    }
+
+    /* Floating Parallax Chips */
+    .parallax-chip {
+      position: absolute;
+      z-index: 3;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(20, 20, 24, 0.88);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .chip-1 { top: 24%; right: 6%; border-color: var(--lime); color: var(--lime); }
+    .chip-2 { top: 56%; right: 14%; border-color: var(--orange); color: var(--orange); }
+    .chip-3 { bottom: 26%; left: 38%; }
+    @media (max-width: 900px) {
+      .parallax-chip { display: none; }
+    }
+
+    .hero-bottom {
+      margin-top: clamp(2.5rem, 6vh, 5rem);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: end;
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+    }
+    @media (max-width: 820px) {
+      .hero-bottom { grid-template-columns: 1fr; }
+    }
+    .hero-desc {
+      font-size: clamp(0.98rem, 1.35vw, 1.18rem);
+      line-height: 1.6;
+      color: #D2CFC7;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: flex-end;
+    }
+    @media (max-width: 820px) {
+      .hero-actions { justify-content: flex-start; }
+    }
+    .btn-brutal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.65rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, color 0.25s ease;
+    }
+    .btn-lime {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--bg);
+    }
+    .btn-lime:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* =========================================
+       3. INFINITE TILTED MARQUEE RIBBON
+    ========================================= */
+    .marquee-section {
+      padding: 2.5rem 0;
+      overflow: hidden;
+    }
+    .marquee-band {
+      background: var(--lime);
+      color: var(--bg);
+      transform: rotate(-1.6deg) scale(1.03);
+      padding: 1.05rem 0;
+      border-top: 2px solid var(--bg);
+      border-bottom: 2px solid var(--bg);
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      white-space: nowrap;
+      animation: marqueeScroll 24s linear infinite;
+      padding-right: 2.5rem;
+    }
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .marquee-star {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.5em;
+      color: var(--orange);
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =========================================
+       4. SELECTED WORKS (EDITORIAL INDEX + HOVER PREVIEW)
+    ========================================= */
+    .section-pad {
+      padding: clamp(4.5rem, 10vh, 8rem) 0;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: lowercase;
+      color: var(--orange);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Project Index Rows */
+    .projects-list {
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+    .project-row {
+      display: grid;
+      grid-template-columns: 70px 1.6fr 1fr 120px 60px;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.9rem 0.5rem;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease, padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .project-row:hover {
+      background: rgba(244, 241, 234, 0.035);
+      padding-left: 1.4rem;
+      padding-right: 1.4rem;
+    }
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--lime);
+    }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.1vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      transition: color 0.25s ease;
+    }
+    .project-row:hover .project-name {
+      color: var(--lime);
+    }
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    .project-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+    .project-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-row:hover .project-arrow {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--bg);
+      transform: rotate(45deg);
+    }
+    @media (max-width: 900px) {
+      .project-row {
+        grid-template-columns: 44px 1fr 44px;
+        gap: 0.9rem;
+      }
+      .project-cat, .project-year { display: none; }
+    }
+
+    /* Floating Spring-Physics Preview Card */
+    .hover-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 220px;
+      border-radius: 14px;
+      border: 1px solid var(--lime);
+      background: #101014;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      overflow: hidden;
+      transform: translate(-50%, -50%) scale(0.75) rotate(-4deg);
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(210, 255, 63, 0.15);
+    }
+    .hover-preview.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+    }
+    @media (hover: none) or (pointer: coarse) {
+      .hover-preview { display: none !important; }
+    }
+
+    /* Stylized CSS-Drawn UI Mockups inside Hover Preview & Drawer */
+    .ui-mockup {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .mock-radar {
+      background: radial-gradient(circle at 60% 50%, rgba(210,255,63,0.16), #0B0F12 68%);
+    }
+    .mock-radar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(210,255,63,0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(210,255,63,0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .radar-circle {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(210,255,63,0.35);
+      top: 50%;
+      left: 60%;
+      transform: translate(-50%, -50%);
+    }
+    .radar-circle.r2 { width: 90px; height: 90px; border-color: rgba(255,77,41,0.55); }
+    .mock-pin {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 14px var(--orange);
+    }
+    .mock-civic {
+      background: linear-gradient(135deg, #10161B 0%, #0C0C0E 100%);
+    }
+    .mock-stream {
+      background: linear-gradient(160deg, #1D1214 0%, #0D0D11 65%);
+    }
+    .mock-poster-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mock-poster {
+      height: 92px;
+      border-radius: 6px;
+      border: 1px solid rgba(244,241,234,0.12);
+    }
+    .mock-terminal {
+      background: #0D1014;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--lime);
+    }
+    .mock-ocr {
+      background: linear-gradient(135deg, #121512 0%, #0C0C0E 100%);
+      font-family: var(--font-mono);
+    }
+    .ocr-scanline {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime);
+      animation: ocrScan 2.4s ease-in-out infinite;
+    }
+    @keyframes ocrScan {
+      0%, 100% { top: 28%; }
+      50% { top: 72%; }
+    }
+    .mock-boost {
+      background: linear-gradient(145deg, #1B1210 0%, #0C0C0E 100%);
+    }
+    .boost-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 76px;
+      margin-top: 8px;
+    }
+    .boost-bar {
+      flex: 1;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--lime), rgba(210,255,63,0.18));
+    }
+    .boost-bar.hot {
+      background: linear-gradient(180deg, var(--orange), rgba(255,77,41,0.22));
+    }
+    .mock-3d {
+      background: radial-gradient(circle at 50% 45%, rgba(210,255,63,0.14), #0C0C0E 70%);
+      perspective: 600px;
+      align-items: center;
+      justify-content: center;
+    }
+    .cube-3d {
+      width: 66px;
+      height: 66px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinCube 8s linear infinite;
+    }
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--lime);
+      background: rgba(210, 255, 63, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink);
+    }
+    .cube-face.f1 { transform: translateZ(33px); }
+    .cube-face.f2 { transform: rotateY(90deg) translateZ(33px); border-color: var(--orange); }
+    .cube-face.f3 { transform: rotateY(180deg) translateZ(33px); }
+    .cube-face.f4 { transform: rotateY(-90deg) translateZ(33px); border-color: var(--orange); }
+    .cube-face.f5 { transform: rotateX(90deg) translateZ(33px); }
+    .cube-face.f6 { transform: rotateX(-90deg) translateZ(33px); }
+    @keyframes spinCube {
+      0% { transform: rotateX(22deg) rotateY(0deg); }
+      100% { transform: rotateX(22deg) rotateY(360deg); }
+    }
+
+    /* =========================================
+       5. BENTO CAPABILITIES (2x2 3D TILT + SPOTLIGHT)
+    ========================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .bento-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.3s ease;
+    }
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(210, 255, 63, 0.13), transparent 45%);
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { border-color: rgba(210, 255, 63, 0.45); }
+
+    @media (max-width: 900px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+    .bento-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.3s ease;
+    }
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(210, 255, 63, 0.13), transparent 45%);
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { border-color: rgba(210, 255, 63, 0.45); }
+
+    .bento-1 { grid-column: span 5; }
+    .bento-2 { grid-column: span 7; }
+    .bento-3 { grid-column: span 12; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; }
+    @media (max-width: 960px) {
+      .bento-1, .bento-2, .bento-3 { grid-column: span 12; }
+      .bento-3 { grid-template-columns: 1fr; }
+    }
+    .bento-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--lime);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+    }
+    .bento-card p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .bento-tags {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .bento-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      background: rgba(244,241,234,0.05);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* =========================================
+       6. DRAGGABLE TECH STICKER PILE
+    ========================================= */
+    .sticker-stage {
+      position: relative;
+      height: 360px;
+      border-radius: 24px;
+      border: 1px dashed var(--line-strong);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(210, 255, 63, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(255, 77, 41, 0.07), transparent 45%),
+        var(--bg-elevated);
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+    .sticker-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .draggable-sticker {
+      position: absolute;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+      letter-spacing: -0.01em;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .draggable-sticker:hover {
+      border-color: var(--lime);
+      box-shadow: 0 16px 34px rgba(210,255,63,0.16);
+      z-index: 20;
+    }
+    .draggable-sticker.accent-lime {
+      background: var(--lime);
+      color: var(--bg);
+      border-color: var(--lime);
+    }
+    .draggable-sticker.accent-orange {
+      background: var(--orange);
+      color: var(--ink);
+      border-color: var(--orange);
+    }
+    .draggable-sticker.accent-outline {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+
+    /* =========================================
+       7. ABOUT & LIVE PHT CLOCK
+    ========================================= */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .about-split { grid-template-columns: 1fr; }
+    }
+    .about-lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.7vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+    .about-lead em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--lime);
+      font-weight: 400;
+    }
+    .about-body {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 640px;
+    }
+    .currently-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      padding: 1.8rem;
+    }
+    .clock-display {
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 700;
+      color: var(--lime);
+      letter-spacing: -0.02em;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .stat-row span:first-child { color: var(--ink-muted); text-transform: uppercase; }
+    .stat-row span:last-child { color: var(--ink); font-weight: 600; }
+
+    /* =========================================
+       8. DRAMATIC FOOTER
+    ========================================= */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(4rem, 10vh, 7rem) 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-big {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 11vw, 10.5rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+    .footer-big em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--orange);
+      text-transform: lowercase;
+    }
+    .magnetic-circle {
+      width: clamp(130px, 14vw, 185px);
+      height: clamp(130px, 14vw, 185px);
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--bg);
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.2s ease-out, background 0.25s ease;
+    }
+    .magnetic-circle:hover {
+      background: var(--orange);
+      color: var(--ink);
+    }
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .footer-links a, .footer-links button {
+      color: var(--ink);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--lime); }
+
+    /* =========================================
+       CASE STUDY DRAWER MODAL
+    ========================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 210;
+      width: min(740px, 100vw);
+      height: 100vh;
+      background: #101014;
+      border-left: 1px solid var(--line-strong);
+      transform: translateX(100%);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(16, 16, 20, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 5;
+    }
+    .close-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+    .close-btn:hover { background: var(--orange); border-color: var(--orange); }
+
+    .drawer-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+    .drawer-preview {
+      height: 240px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+    }
+    .drawer-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 560px) {
+      .drawer-meta-grid { grid-template-columns: 1fr; }
+    }
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+    }
+    .highlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .highlight-list li {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #D2CFC7;
+      padding-left: 1.35rem;
+      position: relative;
+    }
+    .highlight-list li::before {
+      content: '↗';
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-family: var(--font-mono);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Crisp Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 90px);
+      background: var(--lime);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      z-index: 9995;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- 1. Cinematic Preloader Curtain -->
+  <div class="preloader" id="preloader">
+    <div class="mono-label" style="display:flex; justify-content:space-between;">
+      <span>IAN DAMGO // PORTFOLIO 2026</span>
+      <span>RODRIGUEZ, RIZAL, PH</span>
+    </div>
+    <div>
+      <div class="preloader-count" id="preloaderCount">00%</div>
+      <div class="preloader-line-wrap">
+        <div class="preloader-line" id="preloaderLine"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="topbar">
+    <a href="#top" class="brand" data-cursor="HOME">
+      <span class="brand-dot"></span>
+      <span>IAN DAMGO</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work" class="hide-sm" data-cursor="INDEX">Works</a>
+      <a href="#capabilities" class="hide-sm" data-cursor="CRAFT">Capabilities</a>
+      <a href="#stack" class="hide-sm" data-cursor="PLAY">Stack</a>
+      <a href="#about" class="hide-sm" data-cursor="READ">About</a>
+      <a href="#contact" class="nav-pill" data-cursor="PING">Let's Build</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. Kinetic Hero -->
+    <section class="hero">
+      <div class="container" style="position:relative;">
+        <div class="hero-meta-row">
+          <div class="status-chip">
+            <span class="pulse-dot"></span>
+            <span>Available for Freelance &amp; Collabs</span>
+          </div>
+          <div class="mono-label">14.7324° N, 121.1404° E — SOLO DEVELOPER</div>
+        </div>
+
+        <div class="hero-title-wrap">
+          <h1 class="hero-title">
+            <span class="mask-line"><span>IAN DAMGO</span></span>
+            <span class="mask-line"><span><em class="serif-inline">crafting</em> CREATIVE</span></span>
+            <span class="mask-line"><span class="outline-text">WEB / APP /</span></span>
+            <span class="mask-line"><span>ARCHITECT<span style="color:var(--orange);">.</span></span></span>
+          </h1>
+        </div>
+
+        <!-- Floating Parallax Chips -->
+        <div class="parallax-chip chip-1" data-depth="28">● Web &amp; Desktop Apps</div>
+        <div class="parallax-chip chip-2" data-depth="-34">↗ Image-to-Text OCR</div>
+        <div class="parallax-chip chip-3" data-depth="20">⚡ 3D Design • Social Boost</div>
+
+        <div class="hero-bottom">
+          <p class="hero-desc">
+            17-year-old solo creative developer from Rodriguez, Rizal, Philippines building real-time web &amp; desktop apps, fast image-to-text OCR tools, all-platform likes &amp; followers boost systems, and interactive 3D designs.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-brutal btn-lime magnetic" data-cursor="VIEW">Explore Index ↘</a>
+            <button type="button" class="btn-brutal btn-ghost magnetic" id="copyEmailHero" data-cursor="COPY">Ping / Copy Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Infinite Tilted Marquee Ribbon -->
+    <section class="marquee-section" aria-label="Disciplines">
+      <div class="marquee-band" data-cursor="PAUSE">
+        <div class="marquee-track">
+          <span class="marquee-item">Web &amp; Desktop Apps <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Image-to-Text OCR <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Likes &amp; Followers Boost <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">3D Design &amp; Visuals <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Geospatial Systems <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">All-Platform Growth <span class="marquee-star">✦</span></span>
+          <!-- duplicate for seamless loop -->
+          <span class="marquee-item">Web &amp; Desktop Apps <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Image-to-Text OCR <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Likes &amp; Followers Boost <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">3D Design &amp; Visuals <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">Geospatial Systems <span class="marquee-star">✦</span></span>
+          <span class="marquee-item">All-Platform Growth <span class="marquee-star">✦</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Selected Works (Editorial Index + Floating Preview) -->
+    <section id="work" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="mono-label" style="margin-bottom:0.75rem;">( 01 ) — Selected Works</div>
+            <h2 class="section-title">Featured <em>index</em></h2>
+          </div>
+          <div class="filter-row" id="filterRow">
+            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (06)</button>
+            <button class="filter-btn" data-filter="app" data-cursor="FILTER">Web &amp; Desktop</button>
+            <button class="filter-btn" data-filter="ocr" data-cursor="FILTER">OCR Tools</button>
+            <button class="filter-btn" data-filter="boost" data-cursor="FILTER">Social Boost</button>
+            <button class="filter-btn" data-filter="3d" data-cursor="FILTER">3D Design</button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projectsList"></div>
+      </div>
+    </section>
+
+    <!-- Floating Hover Preview Card -->
+    <div class="hover-preview" id="hoverPreview" aria-hidden="true"></div>
+
+    <!-- 5. Capabilities Bento (2x2 3D Tilt + Radial Spotlight) -->
+    <section id="capabilities" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="mono-label" style="margin-bottom:0.75rem;">( 02 ) — Capabilities</div>
+            <h2 class="section-title">What I <em>ship</em></h2>
+          </div>
+          <p class="mono-label" style="max-width:340px;">Four core disciplines unified into one sharp, creative workflow.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card tilt-card reveal" data-cursor="APPS">
+            <span class="bento-num">01 / WEB APP &amp; DESKTOP APP DEV</span>
+            <h3>Real-Time Web &amp; Native Utilities</h3>
+            <p>Full-stack hazard maps, civic portals, streaming APIs, and offline-first Electron/Tauri desktop apps built for speed and crisp darkroom usability.</p>
+            <div class="bento-tags">
+              <span class="bento-tag">Leaflet &amp; Mapbox</span>
+              <span class="bento-tag">Supabase</span>
+              <span class="bento-tag">Electron / Tauri</span>
+              <span class="bento-tag">Cloudflare / Vercel</span>
+            </div>
+          </div>
+
+          <div class="bento-card tilt-card reveal" data-cursor="OCR">
+            <span class="bento-num">02 / IMAGE-TO-TEXT (OCR) TOOLS</span>
+            <h3>Fast Document &amp; Receipt Extractors</h3>
+            <p>Custom client-side image-to-text scanners, screenshot parsers, and batch OCR utilities that turn photos, notes, and receipts into clean editable text.</p>
+            <div class="bento-tags">
+              <span class="bento-tag">Tesseract.js</span>
+              <span class="bento-tag">Client-Side OCR</span>
+              <span class="bento-tag">Receipt Scanner</span>
+              <span class="bento-tag">Copy / Export</span>
+            </div>
+          </div>
+
+          <div class="bento-card tilt-card reveal" data-cursor="BOOST">
+            <span class="bento-num">03 / SOCIAL GROWTH &amp; BOOST SYSTEMS</span>
+            <h3>All-Platform Likes &amp; Followers Boost</h3>
+            <p>Multi-platform engagement analytics, growth dashboards, and streamlined likes &amp; followers boost services supporting Facebook, TikTok, Instagram, and YouTube.</p>
+            <div class="bento-tags">
+              <span class="bento-tag">Facebook</span>
+              <span class="bento-tag">TikTok</span>
+              <span class="bento-tag">Instagram</span>
+              <span class="bento-tag">YouTube</span>
+            </div>
+          </div>
+
+          <div class="bento-card tilt-card reveal" data-cursor="3D">
+            <span class="bento-num">04 / 3D DESIGN &amp; CREATIVE DIRECTION</span>
+            <h3>Spatial Visuals &amp; 3D Brand Graphics</h3>
+            <p>Custom 3D icons, spatial product mockups, moody darkroom compositions, and interactive 3D-inspired UI scenes that make brands stand out.</p>
+            <div class="bento-tags">
+              <span class="bento-tag">3D Icons</span>
+              <span class="bento-tag">Spatial UI</span>
+              <span class="bento-tag">Blender / Spline</span>
+              <span class="bento-tag">Motion Direction</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive Draggable Tech Sticker Pile -->
+    <section id="stack" class="section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="mono-label" style="margin-bottom:0.75rem;">( 03 ) — Playground</div>
+            <h2 class="section-title">Stack <em>stickers</em></h2>
+          </div>
+          <p class="mono-label">Grab &amp; toss them around the canvas.</p>
+        </div>
+
+        <div class="sticker-stage reveal" id="stickerStage" data-cursor="DRAG">
+          <div class="draggable-sticker accent-lime" style="top:16%; left:5%; transform:rotate(-6deg);">Leaflet</div>
+          <div class="draggable-sticker" style="top:56%; left:8%; transform:rotate(5deg);">Electron / Tauri</div>
+          <div class="draggable-sticker accent-orange" style="top:20%; left:23%; transform:rotate(4deg);">Image-to-Text OCR</div>
+          <div class="draggable-sticker accent-outline" style="top:64%; left:26%; transform:rotate(-7deg);">Tesseract.js</div>
+          <div class="draggable-sticker" style="top:14%; left:46%; transform:rotate(-3deg);">Supabase</div>
+          <div class="draggable-sticker accent-lime" style="top:48%; left:48%; transform:rotate(7deg);">Likes &amp; Followers Boost</div>
+          <div class="draggable-sticker" style="top:22%; left:68%; transform:rotate(6deg);">3D Design</div>
+          <div class="draggable-sticker accent-outline" style="top:64%; left:70%; transform:rotate(-5deg);">Blender / Spline</div>
+          <div class="draggable-sticker" style="top:38%; left:34%; transform:rotate(-2deg);">Cloudflare Pages</div>
+          <div class="draggable-sticker accent-orange" style="top:40%; left:82%; transform:rotate(-8deg);">TikTok / IG</div>
+          <div class="draggable-sticker" style="top:74%; left:50%; transform:rotate(3deg);">FB / YouTube</div>
+          <div class="draggable-sticker accent-outline" style="top:12%; left:85%; transform:rotate(9deg);">Mapbox</div>
+          <div class="sticker-hint">DRAG TO REORDER • TOUCH &amp; MOUSE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. About & Live PHT Clock -->
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="about-split reveal">
+          <div>
+            <div class="mono-label" style="margin-bottom:1.1rem;">( 04 ) — Story</div>
+            <p class="about-lead">
+              I'm Ian Damgo — a 17-year-old solo developer turning <em>late-night curiosity</em> into real civic software for Rizal and beyond.
+            </p>
+            <p class="about-body">
+              Currently a Grade 12 ICT student in Rodriguez (Montalban), Rizal, Philippines — ranking 2nd in class (With High Honors, 97 average). Over the last 1.5+ years I've designed, coded, and shipped hazard-mapping platforms, barangay civic tools, streaming APIs, and darkroom desktop concepts solo from idea to live deployment.
+            </p>
+            <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem;">
+              <button type="button" class="btn-brutal btn-lime magnetic" id="copyEmailAbout" data-cursor="COPY">Copy Email Address</button>
+              <a href="https://github.com/watchflixer" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-ghost magnetic" data-cursor="OPEN">GitHub ↗</a>
+            </div>
+          </div>
+
+          <aside class="currently-card">
+            <div class="mono-label">LOCAL TIME — RODRIGUEZ, RIZAL (PHT)</div>
+            <div class="clock-display" id="phtClock">--:--:--</div>
+            <div class="mono-label" style="margin-bottom:1.25rem;" id="phtDate">LOADING...</div>
+
+            <div class="stat-row"><span>Role</span><span>Solo Full-Stack &amp; Desktop Dev</span></div>
+            <div class="stat-row"><span>Academics</span><span>Grade 12 ICT • 97 Avg</span></div>
+            <div class="stat-row"><span>Class Rank</span><span style="color:var(--lime);">Rank 2 — High Honors</span></div>
+            <div class="stat-row"><span>Flagship</span><span>HazardSync (Live)</span></div>
+            <div class="stat-row"><span>Vibe</span><span>Late-Night Builder ☕</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Dramatic Footer -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="mono-label" style="margin-bottom:1rem;">( 05 ) — Start a Conversation</div>
+      <div class="footer-cta-wrap">
+        <div class="footer-big">LET'S<br /><em>build</em></div>
+        <button type="button" class="magnetic-circle magnetic" id="footerPingBtn" data-cursor="PING">
+          <span>Ping Me</span>
+          <span style="margin-top:4px; font-size:1.1rem;">↗</span>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 IAN DAMGO — HANDCRAFTED IN RIZAL, PH</div>
+        <div class="footer-links">
+          <a href="https://github.com/watchflixer" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">GitHub</a>
+          <a href="https://hazardsync.pages.dev" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">HazardSync</a>
+          <button type="button" id="coffeeBtn" data-cursor="CHEERS">Buy Me a Coffee</button>
+          <a href="#top" data-cursor="TOP">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="projectDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="mono-label" id="drawerIndex">01 // CASE STUDY</span>
+      <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close drawer" data-cursor="CLOSE">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-preview" id="drawerPreview"></div>
+      <h3 class="drawer-title" id="drawerTitle"></h3>
+      <p id="drawerDesc" style="color:#D2CFC7; font-size:0.98rem; line-height:1.65;"></p>
+
+      <div class="drawer-meta-grid">
+        <div>
+          <div class="mono-label" style="margin-bottom:4px;">Role</div>
+          <div style="font-size:0.9rem; font-weight:600;" id="drawerRole"></div>
+        </div>
+        <div>
+          <div class="mono-label" style="margin-bottom:4px;">Year</div>
+          <div style="font-size:0.9rem; font-weight:600;" id="drawerYear"></div>
+        </div>
+        <div>
+          <div class="mono-label" style="margin-bottom:4px;">Status</div>
+          <div style="font-size:0.9rem; font-weight:600; color:var(--lime);" id="drawerStatus"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mono-label" style="margin-bottom:0.85rem;">Architecture &amp; Highlights</div>
+        <ul class="highlight-list" id="drawerHighlights"></ul>
+      </div>
+
+      <div>
+        <div class="mono-label" style="margin-bottom:0.75rem;">Stack</div>
+        <div class="bento-tags" id="drawerStack" style="margin-top:0;"></div>
+      </div>
+
+      <div style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.8rem;">
+        <a id="drawerLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-lime" data-cursor="OPEN">Open Live / Repo ↗</a>
+        <button type="button" id="drawerCloseSecondary" class="btn-brutal btn-ghost" data-cursor="CLOSE">Back to Index</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Crisp Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================
+       DATA: REAL PROJECTS
+    ========================================= */
+    const PROJECTS = [
+      {
+        id: 'hazardsync',
+        num: '01',
+        title: 'HazardSync',
+        category: 'app',
+        categoryLabel: 'Real-Time Hazard & Geospatial Web App',
+        year: '2025–2026',
+        role: 'Solo Full-Stack Dev',
+        status: 'Live Deployment',
+        url: 'https://hazardsync.pages.dev',
+        desc: 'All-in-one real-time hazard-mapping web platform built for Rizal, Philippines — unifying live weather telemetry, traffic layers, flood-prone zones, and emergency help centers.',
+        highlights: [
+          'Live geospatial overlays for flood-prone areas and emergency response centers.',
+          'Real-time weather feeds integrated via Open-Meteo REST APIs.',
+          'Fast darkroom UI optimized for emergency readability on mobile.',
+          'Deployed globally via Cloudflare Pages & Supabase.'
+        ],
+        stack: ['Leaflet', 'Mapbox', 'Open-Meteo', 'Supabase', 'Cloudflare Pages'],
+        mockup: `
+          <div class="ui-mockup mock-radar">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime); position:relative; z-index:2;">
+              <span>HAZARDSYNC // LIVE</span><span>RIZAL, PH</span>
+            </div>
+            <div class="radar-circle"></div>
+            <div class="radar-circle r2"></div>
+            <div class="mock-pin" style="top:44%; left:54%;"></div>
+            <div class="mock-pin" style="top:60%; left:68%; background:var(--lime); box-shadow:0 0 12px var(--lime);"></div>
+            <div style="position:relative; z-index:2; font-family:var(--font-mono); font-size:9px; color:#D2CFC7; display:flex; justify-content:space-between;">
+              <span>RAIN: MODERATE</span><span>ALERT: LEVEL 1</span>
+            </div>
+          </div>`
+      },
+      {
+        id: 'barangay-sanjose',
+        num: '02',
+        title: 'Barangay San Jose Map',
+        category: 'app',
+        categoryLabel: 'Local Civic Web Mapping Platform',
+        year: '2025',
+        role: 'Solo Web Dev',
+        status: 'Live on GitHub Pages',
+        url: 'https://watchflixer.github.io/Barangay-sanjose',
+        desc: 'Interactive local civic web mapping platform for Barangay San Jose, Rodriguez (Montalban), Rizal — automated through GitHub Actions and Cloudflare Pages.',
+        highlights: [
+          'Local landmark & civic facility pins tailored for residents.',
+          'Automated CI/CD deployment pipeline via GitHub Actions.',
+          'Lightweight bundle designed for fast mobile loading.'
+        ],
+        stack: ['HTML/CSS/JS', 'Leaflet', 'GitHub Actions', 'Cloudflare Pages'],
+        mockup: `
+          <div class="ui-mockup mock-civic">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:#9B9890;">
+              <span>BRGY. SAN JOSE</span><span style="color:var(--lime);">● MAPPED</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(210,255,63,0.06);">
+                <div style="font-family:var(--font-mono); font-size:8px; color:var(--lime);">ZONES</div>
+                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">14</div>
+              </div>
+              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(255,77,41,0.08);">
+                <div style="font-family:var(--font-mono); font-size:8px; color:var(--orange);">EVAC</div>
+                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">06</div>
+              </div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">14.7324° N • MONTALBAN</div>
+          </div>`
+      },
+      {
+        id: 'flixer',
+        num: '03',
+        title: 'Flixer & Desktop Lab',
+        category: 'app',
+        categoryLabel: 'Streaming Web App & Desktop Utilities',
+        year: '2025–2026',
+        role: 'Full-Stack & Desktop Dev',
+        status: 'Live API & Lab',
+        url: 'https://github.com/watchflixer',
+        desc: 'Darkroom media streaming web app combining TMDB, OMDb, and Watchmode APIs alongside cross-platform Electron/Tauri desktop utility concepts.',
+        highlights: [
+          'Aggregates movie and series metadata from TMDB, OMDb & Watchmode.',
+          'Dedicated API backend deployed on Render.',
+          'Offline-first Electron/Tauri desktop tray utilities & MotoSync GPS module.'
+        ],
+        stack: ['JavaScript', 'TMDB API', 'Electron', 'Tauri', 'Render'],
+        mockup: `
+          <div class="ui-mockup mock-stream">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange);">
+              <span>FLIXER // DESKTOP LAB</span><span>HD</span>
+            </div>
+            <div class="mock-poster-row">
+              <div class="mock-poster" style="background:linear-gradient(160deg,#FF4D29,#141418);"></div>
+              <div class="mock-poster" style="background:linear-gradient(160deg,#D2FF3F,#141418);"></div>
+              <div class="mock-poster" style="background:linear-gradient(160deg,#F4F1EA,#141418);"></div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:9px; color:#9B9890;">API: TMDB + ELECTRON READY</div>
+          </div>`
+      },
+      {
+        id: 'snaptext-ocr',
+        num: '04',
+        title: 'SnapText OCR',
+        category: 'ocr',
+        categoryLabel: 'Image-to-Text Extractor & Scanner',
+        year: '2026',
+        role: 'Creator & Dev',
+        status: 'Active Tool',
+        url: 'https://github.com/watchflixer',
+        desc: 'Fast client-side image-to-text OCR utility engineered for students, freelancers, and small businesses — turning receipts, screenshots, and scanned documents into clean copyable text.',
+        highlights: [
+          'Instant browser-based optical character recognition with zero server upload lag.',
+          'One-tap copy, cleanup formatting, and TXT/JSON export workflows.',
+          'Optimized for mobile camera captures of printed notes and receipts.'
+        ],
+        stack: ['Tesseract.js', 'Canvas API', 'JavaScript', 'Offline-First'],
+        mockup: `
+          <div class="ui-mockup mock-ocr">
+            <div style="display:flex; justify-content:space-between; font-size:9px; color:var(--lime);">
+              <span>SNAPTEXT // OCR</span><span>99.2% ACC</span>
+            </div>
+            <div class="ocr-scanline"></div>
+            <div style="border:1px dashed rgba(210,255,63,0.4); border-radius:8px; padding:12px; font-size:9px; line-height:1.65; color:#D2CFC7;">
+              <div>&gt; RECEIPT_042.PNG</div>
+              <div style="color:var(--lime);">EXTRACTING TEXT...</div>
+              <div>TOTAL: PHP 1,450.00</div>
+            </div>
+            <div style="font-size:9px; color:var(--ink-muted);">CLIENT-SIDE SCANNER</div>
+          </div>`
+      },
+      {
+        id: 'boostpulse-smm',
+        num: '05',
+        title: 'BoostPulse SMM',
+        category: 'boost',
+        categoryLabel: 'All-Platform Likes & Followers Boost',
+        year: '2026',
+        role: 'Growth & Systems Dev',
+        status: 'Live Service',
+        url: 'https://github.com/watchflixer',
+        desc: 'Multi-platform social growth dashboard and likes & followers boost system built to help creators and brands scale engagement across Facebook, TikTok, Instagram, and YouTube.',
+        highlights: [
+          'Supports likes, followers, views, and engagement tracking across all major platforms.',
+          'Clean order & campaign dashboard tailored for fast turnaround.',
+          'Real-time growth trend visualization for Facebook, TikTok, Instagram & YouTube.'
+        ],
+        stack: ['Growth Dashboard', 'Facebook', 'TikTok', 'Instagram', 'YouTube'],
+        mockup: `
+          <div class="ui-mockup mock-boost">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange);">
+              <span>BOOSTPULSE // SMM</span><span>+428%</span>
+            </div>
+            <div class="boost-bars">
+              <div class="boost-bar" style="height:34%;"></div>
+              <div class="boost-bar hot" style="height:52%;"></div>
+              <div class="boost-bar" style="height:68%;"></div>
+              <div class="boost-bar hot" style="height:82%;"></div>
+              <div class="boost-bar" style="height:98%;"></div>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:9px; color:#D2CFC7; display:flex; justify-content:space-between;">
+              <span>FB • TT • IG • YT</span><span style="color:var(--lime);">● ACTIVE</span>
+            </div>
+          </div>`
+      },
+      {
+        id: '3d-spatial-lab',
+        num: '06',
+        title: '3D Spatial Lab',
+        category: '3d',
+        categoryLabel: '3D Design, Icons & Creative Direction',
+        year: '2026',
+        role: '3D Designer & Dev',
+        status: 'Showcase Lab',
+        url: 'https://github.com/watchflixer',
+        desc: 'Curated playground of custom 3D icons, spatial UI mockups, and moody darkroom brand graphics designed to elevate web apps, portfolios, and product launches.',
+        highlights: [
+          'Bespoke 3D icon packs and hero assets built for crisp dark-mode contrast.',
+          'Interactive CSS/WebGL-inspired perspective scenes and lighting studies.',
+          'Cohesive visual direction bridging 3D art with modern web engineering.'
+        ],
+        stack: ['3D Design', 'Blender', 'Spline', 'Creative Direction'],
+        mockup: `
+          <div class="ui-mockup mock-3d">
+            <div style="position:absolute; top:12px; left:14px; right:14px; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime);">
+              <span>3D LAB // SPATIAL</span><span>60 FPS</span>
+            </div>
+            <div class="cube-3d">
+              <div class="cube-face f1">3D</div>
+              <div class="cube-face f2">UI</div>
+              <div class="cube-face f3">FX</div>
+              <div class="cube-face f4">LAB</div>
+              <div class="cube-face f5">X</div>
+              <div class="cube-face f6">Y</div>
+            </div>
+            <div style="position:absolute; bottom:12px; left:14px; font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">ROTATING SPATIAL STUDY</div>
+          </div>`
+      }
+    ];
+
+    /* =========================================
+       1. PRELOADER CURTAIN
+    ========================================= */
+    (function initPreloader() {
+      const preloader = document.getElementById('preloader');
+      const countEl = document.getElementById('preloaderCount');
+      const lineEl = document.getElementById('preloaderLine');
+      let progress = 0;
+      const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 14) + 8;
+        if (progress >= 100) {
+          progress = 100;
+          countEl.textContent = '100%';
+          lineEl.style.width = '100%';
+          clearInterval(timer);
+          setTimeout(() => {
+            preloader.classList.add('done');
+            document.body.classList.add('hero-ready');
+          }, 220);
+        } else {
+          countEl.textContent = String(progress).padStart(2, '0') + '%';
+          lineEl.style.width = progress + '%';
+        }
+      }, 55);
+    })();
+
+    /* =========================================
+       CUSTOM MAGNETIC CURSOR
+    ========================================= */
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const cursorLabel = document.getElementById('cursorLabel');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let ringX = mouseX, ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    function bindCursorTargets() {
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.onmouseenter = () => {
+          const text = el.dataset.cursor || '';
+          cursorLabel.textContent = text;
+          cursorRing.classList.add(text === 'DRAG' || text === 'CLOSE' ? 'active-orange' : 'active');
+        };
+        el.onmouseleave = () => {
+          cursorLabel.textContent = '';
+          cursorRing.classList.remove('active', 'active-orange');
+        };
+      });
+    }
+
+    /* =========================================
+       2. HERO PARALLAX CHIPS
+    ========================================= */
+    const chips = document.querySelectorAll('.parallax-chip');
+    window.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5);
+      const ny = (e.clientY / window.innerHeight - 0.5);
+      chips.forEach(chip => {
+        const depth = parseFloat(chip.dataset.depth || 20);
+        chip.style.transform = `translate3d(${nx * depth}px, ${ny * depth}px, 0)`;
+      });
+    });
+
+    /* =========================================
+       MAGNETIC BUTTONS
+    ========================================= */
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    /* =========================================
+       4. SELECTED WORKS + HOVER PREVIEW
+    ========================================= */
+    const projectsList = document.getElementById('projectsList');
+    const hoverPreview = document.getElementById('hoverPreview');
+    let previewX = mouseX, previewY = mouseY;
+
+    function renderProjects(filter = 'all') {
+      const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      projectsList.innerHTML = list.map(p => `
+        <article class="project-row" data-id="${p.id}" data-cursor="VIEW">
+          <div class="project-index">${p.num}</div>
+          <div class="project-name">${p.title}</div>
+          <div class="project-cat">${p.categoryLabel}</div>
+          <div class="project-year">${p.year}</div>
+          <div class="project-arrow">↗</div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.project-row').forEach(row => {
+        const proj = PROJECTS.find(p => p.id === row.dataset.id);
+        row.addEventListener('mouseenter', () => {
+          hoverPreview.innerHTML = proj.mockup;
+          hoverPreview.classList.add('visible');
+        });
+        row.addEventListener('mouseleave', () => {
+          hoverPreview.classList.remove('visible');
+        });
+        row.addEventListener('click', () => openDrawer(proj));
+      });
+      bindCursorTargets();
+    }
+
+    function animatePreview() {
+      previewX += (mouseX - previewX) * 0.12;
+      previewY += (mouseY - previewY) * 0.12;
+      hoverPreview.style.left = previewX + 'px';
+      hoverPreview.style.top = previewY + 'px';
+      requestAnimationFrame(animatePreview);
+    }
+    animatePreview();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    /* =========================================
+       CASE STUDY DRAWER
+    ========================================= */
+    const drawer = document.getElementById('projectDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer(p) {
+      document.getElementById('drawerIndex').textContent = `${p.num} // CASE STUDY`;
+      document.getElementById('drawerPreview').innerHTML = p.mockup;
+      document.getElementById('drawerTitle').textContent = p.title;
+      document.getElementById('drawerDesc').textContent = p.desc;
+      document.getElementById('drawerRole').textContent = p.role;
+      document.getElementById('drawerYear').textContent = p.year;
+      document.getElementById('drawerStatus').textContent = p.status;
+      document.getElementById('drawerHighlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('drawerStack').innerHTML = p.stack.map(s => `<span class="bento-tag">${s}</span>`).join('');
+      document.getElementById('drawerLink').href = p.url;
+
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerCloseSecondary').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+    /* =========================================
+       5. BENTO 3D TILT + SPOTLIGHT
+    ========================================= */
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        const rx = ((y / rect.height) - 0.5) * -7;
+        const ry = ((x / rect.width) - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    /* =========================================
+       6. DRAGGABLE TECH STICKER PILE
+    ========================================= */
+    const stage = document.getElementById('stickerStage');
+    let zCounter = 10;
+    document.querySelectorAll('.draggable-sticker').forEach(sticker => {
+      let dragging = false, offsetX = 0, offsetY = 0;
+
+      const onDown = (e) => {
+        dragging = true;
+        zCounter++;
+        sticker.style.zIndex = zCounter;
+        const rect = sticker.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const stageRect = stage.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const left = Math.max(0, Math.min(stageRect.width - sticker.offsetWidth, clientX - stageRect.left - offsetX));
+        const top = Math.max(0, Math.min(stageRect.height - sticker.offsetHeight, clientY - stageRect.top - offsetY));
+        sticker.style.left = left + 'px';
+        sticker.style.top = top + 'px';
+      };
+
+      const onUp = () => { dragging = false; };
+
+      sticker.addEventListener('mousedown', onDown);
+      sticker.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchend', onUp);
+    });
+
+    /* =========================================
+       7. LIVE PHT CLOCK & TOAST ACTIONS
+    ========================================= */
+    function updateClock() {
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Manila',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+      const dateStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Manila',
+        weekday: 'short', month: 'short', day: '2-digit', year: 'numeric'
+      }).format(now).toUpperCase();
+      document.getElementById('phtClock').textContent = timeStr;
+      document.getElementById('phtDate').textContent = dateStr + ' // PHT';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+    }
+
+    function copyEmail() {
+      const email = 'hello@iandamgo.dev';
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      showToast('COPIED: ' + email);
+    }
+
+    document.getElementById('copyEmailHero').addEventListener('click', copyEmail);
+    document.getElementById('copyEmailAbout').addEventListener('click', copyEmail);
+    document.getElementById('footerPingBtn').addEventListener('click', copyEmail);
+    document.getElementById('coffeeBtn').addEventListener('click', () => showToast('THANKS! SUPPORT VIA GITHUB.COM/WATCHFLIXER ☕'));
+
+    /* =========================================
+       SCROLL REVEAL OBSERVER
+    ========================================= */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* INIT */
+    renderProjects('all');
+    bindCursorTargets();
+  </script>
+</body>
+</html>
