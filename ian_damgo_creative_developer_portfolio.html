@@ -4437,8 +4437,6 @@
         <div class="glb-reader">
           <div class="glb-toolbar">
             <div class="glb-toolbar-group">
-              <button type="button" class="glb-btn primary" data-role="upload" data-cursor="UPLOAD">+ Load .GLB / .GLTF</button>
-              <input type="file" data-role="file" accept=".glb,.gltf" multiple hidden />
               <button type="button" class="glb-btn" data-role="rotate" data-cursor="TOGGLE">Auto-Rotate</button>
               <button type="button" class="glb-btn" data-role="wire" data-cursor="TOGGLE">Wireframe</button>
               <button type="button" class="glb-btn" data-role="grid" data-cursor="TOGGLE">Grid</button>
@@ -4478,8 +4476,6 @@
       `;
 
       const viewport = root.querySelector('[data-role="viewport"]');
-      const uploadBtn = root.querySelector('[data-role="upload"]');
-      const fileInput = root.querySelector('[data-role="file"]');
       const rotateBtn = root.querySelector('[data-role="rotate"]');
       const wireBtn = root.querySelector('[data-role="wire"]');
       const gridBtn = root.querySelector('[data-role="grid"]');
@@ -4939,12 +4935,6 @@
       });
 
       // UI Events
-      uploadBtn.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        handleFiles(e.target.files);
-        fileInput.value = '';
-      });
-
       rotateBtn.addEventListener('click', () => {
         autoRotateOn = !autoRotateOn;
         controls.autoRotate = autoRotateOn;
