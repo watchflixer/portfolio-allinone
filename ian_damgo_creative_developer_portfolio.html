@@ -4451,7 +4451,7 @@
               <button type="button" class="glb-btn" data-role="light" data-cursor="TOGGLE">Studio Light</button>
             </div>
             <div class="glb-toolbar-group">
-              <button type="button" class="glb-btn" data-role="anim" disabled data-cursor="PLAY">Pause Anim</button>
+              ${slotIndex === 0 ? '' : '<button type="button" class="glb-btn" data-role="anim" disabled data-cursor="PLAY">Pause Anim</button>'}
               <button type="button" class="glb-btn" data-role="reset" data-cursor="RESET">Reset View</button>
             </div>
           </div>
@@ -4755,10 +4755,12 @@
           mixer = new THREE.AnimationMixer(currentObject);
           animations.forEach((clip) => mixer.clipAction(clip).play());
           animPlaying = true;
-          animBtn.disabled = false;
-          animBtn.textContent = 'Pause Anim';
-          animBtn.classList.add('active');
-        } else {
+          if (animBtn) {
+            animBtn.disabled = false;
+            animBtn.textContent = 'Pause Anim';
+            animBtn.classList.add('active');
+          }
+        } else if (animBtn) {
           animBtn.disabled = true;
           animBtn.textContent = 'No Anim';
           animBtn.classList.remove('active');
@@ -4981,7 +4983,7 @@
         requestRender();
       });
 
-      animBtn.addEventListener('click', () => {
+      if (animBtn) animBtn.addEventListener('click', () => {
         if (!mixer) return;
         animPlaying = !animPlaying;
         animBtn.classList.toggle('active', animPlaying);
