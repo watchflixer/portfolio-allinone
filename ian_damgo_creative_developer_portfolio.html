@@ -4474,12 +4474,13 @@
             <div class="glb-stat"><div class="glb-stat-k">File Size</div><div class="glb-stat-v" data-role="statSize">—</div></div>
           </div>
 
+          ${slotIndex === 0 ? '' : `
           <div class="glb-shelf" data-role="shelf"></div>
 
           <div class="glb-tip-row">
             <span>AUTO-SAVED PERMANENTLY TO /models/ &amp; BROWSER STORAGE (STAYS AFTER REFRESH)</span>
             <span>SUPPORTS .GLB &amp; SELF-CONTAINED .GLTF (MAX 80 MB)</span>
-          </div>
+          </div>`}
         </div>
       `;
 
@@ -4661,6 +4662,7 @@
       }
 
       function renderShelf() {
+        if (!shelfEl) return; // slot 01 has no shelf — its model is permanent
         const shelfModels = slotIndex === 0
           ? sessionModels.filter((m) => m.type !== 'demo')
           : sessionModels;
