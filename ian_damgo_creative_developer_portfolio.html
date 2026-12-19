@@ -11,6 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Local Three.js import map for the 04 // 3D Create GLB Reader -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+
   <style>
     :root {
       --bg: #0C0C0E;
@@ -876,6 +886,1117 @@
     }
 
     /* =========================================
+       5B. SKILL FOLDERS (WHAT I SHIP)
+    ========================================= */
+    @media (hover: hover) and (pointer: fine) {
+      .skill-folder, .skill-project-card, .skill-nav-btn, .skill-back-btn, .next-folder-card {
+        cursor: none !important;
+      }
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem 1.65rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .folders-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .skill-folder {
+      --folder-accent: var(--lime);
+      --folder-glow: rgba(210, 255, 63, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+      padding-top: 34px;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .skill-folder.accent-orange {
+      --folder-accent: var(--orange);
+      --folder-glow: rgba(255, 77, 41, 0.15);
+    }
+
+    /* Raised folder back plate + tab */
+    .folder-back {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      background: #101014;
+      border: 1px solid var(--line-strong);
+      border-radius: 0 20px 20px 20px;
+      z-index: 0;
+      transition: border-color 0.35s ease;
+    }
+    .folder-tab {
+      position: absolute;
+      top: -26px;
+      left: -1px;
+      height: 28px;
+      padding: 0 1.15rem 0 1rem;
+      background: #101014;
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+      border-radius: 12px 16px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--folder-accent);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+      padding-right: 1.75rem;
+      transition: border-color 0.35s ease, background 0.35s ease;
+    }
+    .folder-tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--folder-accent);
+      box-shadow: 0 0 8px var(--folder-accent);
+    }
+
+    /* Peeking file sheets inside folder */
+    .folder-sheets {
+      position: absolute;
+      top: 4px;
+      left: 18px;
+      right: 18px;
+      height: 76px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .folder-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 64px;
+      border-radius: 12px 12px 0 0;
+      border: 1px solid var(--line-strong);
+      background: #1B1B22;
+      padding: 0.5rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, color 0.35s ease;
+    }
+    .folder-sheet.s1 {
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      background: #16161C;
+      transform: translateY(10px) rotate(-1.6deg);
+    }
+    .folder-sheet.s2 {
+      top: 16px;
+      left: 6px;
+      right: 6px;
+      background: #202028;
+      transform: translateY(12px) rotate(1.1deg);
+      border-color: rgba(244, 241, 234, 0.22);
+    }
+
+    .skill-folder:hover .folder-sheet.s1 {
+      transform: translateY(-20px) rotate(-3.2deg);
+      border-color: var(--folder-accent);
+      color: var(--ink);
+    }
+    .skill-folder:hover .folder-sheet.s2 {
+      transform: translateY(-10px) rotate(2.1deg);
+      border-color: var(--line-strong);
+      color: var(--folder-accent);
+    }
+
+    /* Front folder flap/body */
+    .folder-body {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(165deg, #17171D 0%, #121216 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px 20px 20px 20px;
+      padding: clamp(1.6rem, 2.8vw, 2.25rem);
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .folder-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), var(--folder-glow), transparent 48%);
+    }
+    .skill-folder:hover .folder-body::before { opacity: 1; }
+    .skill-folder:hover .folder-body,
+    .skill-folder:hover .folder-back,
+    .skill-folder:hover .folder-tab {
+      border-color: var(--folder-accent);
+    }
+    .skill-folder:hover .folder-body {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform: translateY(3px);
+    }
+
+    .folder-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .folder-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: rgba(244, 241, 234, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--folder-accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+    .skill-folder:hover .folder-icon-box {
+      background: var(--folder-accent);
+      color: var(--bg);
+      border-color: var(--folder-accent);
+      transform: scale(1.06) rotate(-4deg);
+    }
+    .folder-count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.6);
+    }
+    .folder-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.7rem;
+      position: relative;
+      z-index: 1;
+    }
+    .folder-desc {
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+      line-height: 1.55;
+      max-width: 480px;
+      position: relative;
+      z-index: 1;
+    }
+    .folder-footer {
+      margin-top: 1.7rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .folder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .folder-open-cta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--folder-accent);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: transform 0.25s ease;
+    }
+    .skill-folder:hover .folder-open-cta {
+      transform: translate(3px, -2px);
+    }
+
+    /* =========================================
+       5C. DEDICATED SKILL PORTFOLIO PAGE VIEW
+    ========================================= */
+    body.skill-view-active #top,
+    body.skill-view-active .footer,
+    body.skill-view-active .topbar,
+    body.skill-view-active .hover-preview {
+      display: none !important;
+    }
+
+    .skill-page {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      position: relative;
+      --sp-accent: var(--lime);
+      --sp-glow: rgba(210, 255, 63, 0.14);
+    }
+    body.skill-view-active .skill-page {
+      display: block;
+      animation: skillPageIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes skillPageIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skill-page-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      background: rgba(12, 12, 14, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .skill-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .skill-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .skill-back-btn:hover {
+      background: var(--sp-accent);
+      color: var(--bg);
+      border-color: var(--sp-accent);
+    }
+    .skill-breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .skill-breadcrumb strong {
+      color: var(--sp-accent);
+      font-weight: 700;
+    }
+    .skill-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .skill-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+    .skill-nav-btn:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .skill-nav-btn.active {
+      background: var(--sp-accent);
+      color: var(--bg);
+      border-color: var(--sp-accent);
+      font-weight: 700;
+    }
+    @media (max-width: 780px) {
+      .skill-breadcrumb { display: none; }
+    }
+
+    .skill-hero {
+      padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-hero::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sp-glow), transparent 68%);
+      pointer-events: none;
+    }
+    .skill-hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .skill-hero-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sp-accent);
+      border: 1px solid var(--line-strong);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.03);
+    }
+    .skill-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 10vw, 8.2rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .skill-hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      color: var(--sp-accent);
+      font-size: 1.08em;
+    }
+    .skill-hero-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr auto;
+      gap: 2rem;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 820px) {
+      .skill-hero-bottom { grid-template-columns: 1fr; align-items: start; }
+    }
+    .skill-hero-lead {
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.65;
+      color: #D2CFC7;
+      max-width: 640px;
+    }
+
+    .skill-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elevated);
+    }
+    @media (max-width: 680px) {
+      .skill-stats-strip { grid-template-columns: 1fr; }
+    }
+    .skill-stat-cell {
+      padding: 1.6rem clamp(1.25rem, 3vw, 2.25rem);
+      border-right: 1px solid var(--line);
+    }
+    .skill-stat-cell:last-child { border-right: none; }
+    @media (max-width: 680px) {
+      .skill-stat-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .skill-stat-cell:last-child { border-bottom: none; }
+    }
+    .skill-stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--sp-accent);
+      margin-bottom: 0.45rem;
+    }
+    .skill-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .skill-section {
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .skill-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.4rem;
+    }
+    .skill-project-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      color: var(--ink);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .skill-project-card:hover {
+      border-color: var(--sp-accent);
+      transform: translateY(-4px);
+    }
+    .skill-project-mock {
+      height: 200px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    .skill-project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--sp-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .skill-project-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .skill-project-desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .skill-project-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .skill-project-foot .open-txt {
+      color: var(--sp-accent);
+      font-weight: 700;
+    }
+
+    .skill-tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .skill-tri-grid { grid-template-columns: 1fr; }
+    }
+    .skill-info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.75rem;
+      transition: border-color 0.25s ease;
+    }
+    .skill-info-card:hover {
+      border-color: var(--line-strong);
+    }
+    .skill-info-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--sp-accent);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .skill-info-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.65rem;
+    }
+    .skill-info-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .skill-ps-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-top: 0.7rem;
+      margin-top: 0.7rem;
+      border-top: 1px solid var(--line);
+    }
+    .skill-ps-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0.35rem;
+    }
+    .skill-ps-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+    .skill-ps-label.sol {
+      color: var(--sp-accent);
+    }
+
+    .skill-stack-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .skill-stack-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+    }
+
+    /* Icon Tech Stack Grid (Developer Portfolio) */
+    .skill-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.9rem;
+    }
+    @media (max-width: 520px) {
+      .skill-stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+    }
+    .skill-tech-card {
+      --tc: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+    .skill-tech-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(140px circle at 18% 50%, color-mix(in srgb, var(--tc) 16%, transparent), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .skill-tech-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--tc) 65%, transparent);
+      background: #17171D;
+    }
+    .skill-tech-card:hover::before { opacity: 1; }
+    .skill-tech-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      background: rgba(12, 12, 14, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .skill-tech-card:hover .skill-tech-icon {
+      border-color: color-mix(in srgb, var(--tc) 55%, transparent);
+      transform: scale(1.06);
+    }
+    .skill-tech-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .skill-tech-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .skill-tech-name {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .skill-tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 520px) {
+      .skill-tech-card { padding: 0.8rem 0.85rem; gap: 0.65rem; }
+      .skill-tech-icon { width: 38px; height: 38px; }
+      .skill-tech-icon svg { width: 20px; height: 20px; }
+      .skill-tech-name { font-size: 0.86rem; }
+    }
+
+    /* =========================================
+       GLB / GLTF 3D MODEL READER (04 // 3D CREATE)
+    ========================================= */
+    @media (hover: hover) and (pointer: fine) {
+      .glb-btn, .glb-model-chip, .glb-model-remove, .glb-viewport {
+        cursor: none !important;
+      }
+    }
+    .glb-reader {
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      background: #101014;
+      overflow: hidden;
+    }
+    .glb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(20, 20, 24, 0.94);
+    }
+    .glb-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .glb-btn {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(244, 241, 234, 0.04);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+    .glb-btn:hover {
+      border-color: var(--sp-accent);
+      color: var(--sp-accent);
+    }
+    .glb-btn.primary {
+      background: var(--sp-accent);
+      border-color: var(--sp-accent);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .glb-btn.primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .glb-btn.active {
+      background: rgba(255, 77, 41, 0.16);
+      border-color: var(--sp-accent);
+      color: var(--sp-accent);
+    }
+    .glb-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .glb-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, calc(100vh - 285px), 560px);
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 77, 41, 0.08), transparent 54%),
+        radial-gradient(circle at 50% 50%, rgba(244, 241, 234, 0.03), transparent 72%),
+        #0A0A0D;
+      overflow: hidden;
+      touch-action: none;
+    }
+    @media (max-width: 720px) {
+      .glb-viewport {
+        height: clamp(360px, 56vh, 480px);
+      }
+    }
+    .glb-viewport.light-studio {
+      background: radial-gradient(circle at 50% 35%, #2B2B33, #131318 72%);
+    }
+    .glb-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+    .glb-drop-overlay {
+      position: absolute;
+      inset: 14px;
+      border-radius: 16px;
+      border: 2px dashed var(--sp-accent);
+      background: rgba(12, 12, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-align: center;
+      padding: 1.5rem;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .glb-viewport.dragover .glb-drop-overlay {
+      opacity: 1;
+    }
+    .glb-drop-overlay strong {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      color: var(--sp-accent);
+    }
+    .glb-overlay-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      background: rgba(12, 12, 14, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .glb-overlay-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 5;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      background: rgba(12, 12, 14, 0.65);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+    .glb-status-banner {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--sp-accent);
+      background: rgba(12, 12, 14, 0.86);
+      color: var(--sp-accent);
+      display: none;
+    }
+    .glb-status-banner.show { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .glb-status-banner.error { border-color: #FF4D29; color: #FF7B61; }
+    .glb-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      background: var(--bg-elevated);
+    }
+    @media (max-width: 780px) {
+      .glb-stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .glb-stat {
+      padding: 0.68rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+    .glb-stat:last-child { border-right: none; }
+    @media (max-width: 780px) {
+      .glb-stat { border-bottom: 1px solid var(--line); }
+    }
+    .glb-stat-k {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+    .glb-stat-v {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .glb-shelf {
+      padding: 0.68rem 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: #101014;
+    }
+    .glb-shelf-label {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-right: 0.35rem;
+    }
+    .glb-model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(244, 241, 234, 0.04);
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    .glb-model-chip:hover { border-color: var(--sp-accent); }
+    .glb-model-chip.active {
+      background: var(--sp-accent);
+      border-color: var(--sp-accent);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .glb-model-remove {
+      background: none;
+      border: none;
+      color: inherit;
+      opacity: 0.7;
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 0 0.15rem;
+    }
+    .glb-model-remove:hover { opacity: 1; }
+    .glb-tip-row {
+      padding: 0.52rem 1rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .glb-slots-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .glb-slot-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      scroll-margin-top: 72px;
+    }
+    .glb-slot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .glb-slot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sp-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .glb-slot-tag::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sp-accent);
+      box-shadow: 0 0 10px var(--sp-accent);
+    }
+
+    .skill-cta-band {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+    }
+    .skill-cta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .skill-cta-grid { grid-template-columns: 1fr; }
+    }
+    .skill-cta-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: clamp(2rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .skill-cta-box h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .skill-cta-box h3 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--sp-accent);
+    }
+    .next-folder-card {
+      background: #121216;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .next-folder-card:hover {
+      border-color: var(--sp-accent);
+      transform: translateY(-3px);
+    }
+    .next-folder-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* =========================================
        6. DRAGGABLE TECH STICKER PILE
     ========================================= */
     .sticker-stage {
@@ -1350,65 +2471,133 @@
     <!-- Floating Hover Preview Card -->
     <div class="hover-preview" id="hoverPreview" aria-hidden="true"></div>
 
-    <!-- 5. Capabilities Bento (2x2 3D Tilt + Radial Spotlight) -->
+    <!-- 5. Skill Folders ("What I Ship") — Each Opens Its Own Dedicated Portfolio Page -->
     <section id="capabilities" class="section-pad">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="mono-label" style="margin-bottom:0.75rem;">( 02 ) — Capabilities</div>
+            <div class="mono-label" style="margin-bottom:0.75rem;">( 02 ) — Skill Directories</div>
             <h2 class="section-title">What I <em>ship</em></h2>
           </div>
-          <p class="mono-label" style="max-width:340px;">Four core disciplines unified into one sharp, creative workflow.</p>
+          <p class="mono-label" style="max-width:340px;">Four skill folders. Open any folder to enter its own dedicated portfolio page.</p>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card tilt-card reveal" data-cursor="APPS">
-            <span class="bento-num">01 / WEB APP &amp; DESKTOP APP DEV</span>
-            <h3>Real-Time Web &amp; Native Utilities</h3>
-            <p>Full-stack hazard maps, civic portals, streaming APIs, and offline-first Electron/Tauri desktop apps built for speed and crisp darkroom usability.</p>
-            <div class="bento-tags">
-              <span class="bento-tag">Leaflet &amp; Mapbox</span>
-              <span class="bento-tag">Supabase</span>
-              <span class="bento-tag">Electron / Tauri</span>
-              <span class="bento-tag">Cloudflare / Vercel</span>
+        <div class="folders-grid">
+          <!-- Folder 01: Developer -->
+          <a href="#/developer" class="skill-folder tilt-card reveal" data-skill="developer" data-cursor="OPEN">
+            <div class="folder-back">
+              <div class="folder-tab"><span class="folder-tab-dot"></span><span>01 // /developer</span></div>
             </div>
-          </div>
+            <div class="folder-sheets" aria-hidden="true">
+              <div class="folder-sheet s1"><span>hazardsync.app</span><span>LIVE</span></div>
+              <div class="folder-sheet s2"><span>barangay-sanjose.map</span><span>DEV</span></div>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-top-row">
+                  <div class="folder-icon-box">&lt;/&gt;</div>
+                  <span class="folder-count-badge">15 Tech &amp; Tools • Web &amp; Desktop</span>
+                </div>
+                <h3 class="folder-title">Developer</h3>
+                <p class="folder-desc">Full-stack web apps, real-time hazard &amp; civic mapping platforms, streaming APIs, and cross-platform Electron/Tauri desktop utilities.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-tags">
+                  <span class="bento-tag">HTML / CSS / JS</span>
+                  <span class="bento-tag">C / C++ / C#</span>
+                  <span class="bento-tag">Supabase</span>
+                </div>
+                <span class="folder-open-cta">Open Portfolio ↗</span>
+              </div>
+            </div>
+          </a>
 
-          <div class="bento-card tilt-card reveal" data-cursor="OCR">
-            <span class="bento-num">02 / IMAGE-TO-TEXT (OCR) TOOLS</span>
-            <h3>Fast Document &amp; Receipt Extractors</h3>
-            <p>Custom client-side image-to-text scanners, screenshot parsers, and batch OCR utilities that turn photos, notes, and receipts into clean editable text.</p>
-            <div class="bento-tags">
-              <span class="bento-tag">Tesseract.js</span>
-              <span class="bento-tag">Client-Side OCR</span>
-              <span class="bento-tag">Receipt Scanner</span>
-              <span class="bento-tag">Copy / Export</span>
+          <!-- Folder 02: Followers Boost -->
+          <a href="#/followers-boost" class="skill-folder accent-orange tilt-card reveal" data-skill="followers-boost" data-cursor="OPEN">
+            <div class="folder-back">
+              <div class="folder-tab"><span class="folder-tab-dot"></span><span>02 // /followers-boost</span></div>
             </div>
-          </div>
+            <div class="folder-sheets" aria-hidden="true">
+              <div class="folder-sheet s1"><span>boostpulse-smm.dash</span><span>LIVE</span></div>
+              <div class="folder-sheet s2"><span>campaign-metrics.json</span><span>SMM</span></div>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-top-row">
+                  <div class="folder-icon-box">+%</div>
+                  <span class="folder-count-badge">03 Showcases • All Platforms</span>
+                </div>
+                <h3 class="folder-title">Followers Boost</h3>
+                <p class="folder-desc">All-platform likes, followers, views, and engagement boost systems built for creators and brands across Facebook, TikTok, Instagram, and YouTube.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-tags">
+                  <span class="bento-tag">Facebook</span>
+                  <span class="bento-tag">TikTok</span>
+                  <span class="bento-tag">IG / YT</span>
+                </div>
+                <span class="folder-open-cta">Open Portfolio ↗</span>
+              </div>
+            </div>
+          </a>
 
-          <div class="bento-card tilt-card reveal" data-cursor="BOOST">
-            <span class="bento-num">03 / SOCIAL GROWTH &amp; BOOST SYSTEMS</span>
-            <h3>All-Platform Likes &amp; Followers Boost</h3>
-            <p>Multi-platform engagement analytics, growth dashboards, and streamlined likes &amp; followers boost services supporting Facebook, TikTok, Instagram, and YouTube.</p>
-            <div class="bento-tags">
-              <span class="bento-tag">Facebook</span>
-              <span class="bento-tag">TikTok</span>
-              <span class="bento-tag">Instagram</span>
-              <span class="bento-tag">YouTube</span>
+          <!-- Folder 03: Image to Text -->
+          <a href="#/image-to-text" class="skill-folder tilt-card reveal" data-skill="image-to-text" data-cursor="OPEN">
+            <div class="folder-back">
+              <div class="folder-tab"><span class="folder-tab-dot"></span><span>03 // /image-to-text</span></div>
             </div>
-          </div>
+            <div class="folder-sheets" aria-hidden="true">
+              <div class="folder-sheet s1"><span>snaptext-ocr.engine</span><span>SCAN</span></div>
+              <div class="folder-sheet s2"><span>receipt_042.txt</span><span>OCR</span></div>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-top-row">
+                  <div class="folder-icon-box">[T]</div>
+                  <span class="folder-count-badge">03 Tools • Client-Side OCR</span>
+                </div>
+                <h3 class="folder-title">Image to Text</h3>
+                <p class="folder-desc">Fast browser-based OCR scanners, receipt readers, and screenshot-to-text extractors that convert photos into clean copyable text.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-tags">
+                  <span class="bento-tag">Tesseract.js</span>
+                  <span class="bento-tag">Receipt OCR</span>
+                  <span class="bento-tag">TXT / JSON</span>
+                </div>
+                <span class="folder-open-cta">Open Portfolio ↗</span>
+              </div>
+            </div>
+          </a>
 
-          <div class="bento-card tilt-card reveal" data-cursor="3D">
-            <span class="bento-num">04 / 3D DESIGN &amp; CREATIVE DIRECTION</span>
-            <h3>Spatial Visuals &amp; 3D Brand Graphics</h3>
-            <p>Custom 3D icons, spatial product mockups, moody darkroom compositions, and interactive 3D-inspired UI scenes that make brands stand out.</p>
-            <div class="bento-tags">
-              <span class="bento-tag">3D Icons</span>
-              <span class="bento-tag">Spatial UI</span>
-              <span class="bento-tag">Blender / Spline</span>
-              <span class="bento-tag">Motion Direction</span>
+          <!-- Folder 04: 3D Create -->
+          <a href="#/3d-create" class="skill-folder accent-orange tilt-card reveal" data-skill="3d-create" data-cursor="OPEN">
+            <div class="folder-back">
+              <div class="folder-tab"><span class="folder-tab-dot"></span><span>04 // /3d-create</span></div>
             </div>
-          </div>
+            <div class="folder-sheets" aria-hidden="true">
+              <div class="folder-sheet s1"><span>shadowblade.glb</span><span>14.6MB</span></div>
+              <div class="folder-sheet s2"><span>watchflixer12.glb</span><span>25.6MB</span></div>
+            </div>
+            <div class="folder-body">
+              <div>
+                <div class="folder-top-row">
+                  <div class="folder-icon-box">3D</div>
+                  <span class="folder-count-badge">03 Characters • Interactive GLB</span>
+                </div>
+                <h3 class="folder-title">3D Create</h3>
+                <p class="folder-desc">Stylized &amp; tactical 3D character builds, darkroom lookdev, and interactive GLB web viewers engineered for crisp real-time inspection.</p>
+              </div>
+              <div class="folder-footer">
+                <div class="folder-tags">
+                  <span class="bento-tag">Blender</span>
+                  <span class="bento-tag">Three.js</span>
+                  <span class="bento-tag">GLB / WebGL</span>
+                </div>
+                <span class="folder-open-cta">Open Portfolio ↗</span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1499,6 +2688,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Dedicated Skill Portfolio Page Container -->
+  <section id="skillPageView" class="skill-page" aria-hidden="true"></section>
 
   <!-- Case Study Slide-Over Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -2041,9 +3233,1886 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+    /* =========================================
+       SKILL FOLDERS — DEDICATED PORTFOLIO PAGES
+    ========================================= */
+    const SKILL_ORDER = ['developer', 'followers-boost', 'image-to-text', '3d-create'];
+
+    const SKILL_PORTFOLIOS = {
+      'developer': {
+        slug: 'developer',
+        num: '01',
+        shortLabel: 'Dev',
+        title: 'Developer',
+        italicWord: 'portfolio.',
+        dirLabel: 'DIR 01 // /developer',
+        accent: 'var(--lime)',
+        glow: 'rgba(210, 255, 63, 0.15)',
+        lead: 'Dedicated software development portfolio of Ian Damgo — real-time geospatial web platforms, civic mapping tools, streaming API backends, and offline-first desktop utilities built solo from idea to live deployment.',
+        stats: [
+          { value: '15', label: 'Languages, DBs & Tools' },
+          { value: '1.5+ yrs', label: 'Solo Shipping Experience' },
+          { value: '97 Avg', label: 'Grade 12 ICT • Rank 2' }
+        ],
+        projects: [
+          PROJECTS.find(p => p.id === 'hazardsync'),
+          PROJECTS.find(p => p.id === 'barangay-sanjose'),
+          PROJECTS.find(p => p.id === 'flixer')
+        ],
+        services: [
+          { num: '01', title: 'Full-Stack Web Apps', desc: 'Responsive darkroom interfaces, live dashboards, REST API integrations, and Supabase-powered web apps deployed on Cloudflare Pages and Vercel.' },
+          { num: '02', title: 'Geospatial & Civic Maps', desc: 'Interactive Leaflet and Mapbox mapping platforms tailored for weather telemetry, flood alerts, landmarks, and barangay emergency response.' },
+          { num: '03', title: 'Desktop Utilities', desc: 'Lightweight Electron and Tauri desktop applications, tray utilities, and offline-first productivity tools built for clean daily workflows.' }
+        ],
+        stack: [
+          {
+            name: 'HTML',
+            tag: 'Markup',
+            color: '#E34F26',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5.9 27.6L3.6 2h24.8l-2.3 25.6L16 30.4l-10.1-2.8z" fill="#E34F26"/><path d="M16 28.2l8.2-2.3L26.1 4.1H16v24.1z" fill="#EF652A"/><path d="M16 13.6h-4.1l-.3-3.2H16V7.3H8.2l.8 9.4H16v-3.1zm0 8.2l-.1.1-3.5-.9-.2-2.5H9.1l.4 4.9 6.4 1.8.1-.1v-3.3z" fill="#EBEBEB"/><path d="M16 13.6v3.1h3.8l-.4 4.1-3.4.9v3.3l6.4-1.8.8-9.6H16zm0-6.3v3.1h7.6l.3-3.1H16z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'CSS',
+            tag: 'Styling',
+            color: '#1572B6',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5.9 27.6L3.6 2h24.8l-2.3 25.6L16 30.4l-10.1-2.8z" fill="#1572B6"/><path d="M16 28.2l8.2-2.3L26.1 4.1H16v24.1z" fill="#33A9DC"/><path d="M16 13.5H9l.3 3.1H16v-3.1zm0-6.2H8.4l.3 3.1H16V7.3zm0 14.5l-3.4-.9-.2-2.5H9.3l.4 4.9 6.3 1.8v-3.3z" fill="#EBEBEB"/><path d="M16 13.5v3.1h3.7l-.4 4.3-3.3.9v3.3l6.3-1.8.9-9.8H16zm0-6.2v3.1h7.5l.3-3.1H16z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'Java',
+            tag: 'OOP / Backend',
+            color: '#ED8B00',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M11.6 22.8s-1.2.7.9.9c2.5.3 3.8.2 6.6-.3 0 0 .7.5 1.8.8-6.3 2.7-14.2-.2-9.3-1.4zm-.8-3.4s-1.4 1 .7 1.2c2.7.3 4.8.3 8.5-.4 0 0 .5.5 1.3.8-7.6 2.2-16 .2-10.5-1.6z" fill="#5382A1"/><path d="M17.5 13.5c1.5 1.7-.4 3.3-.4 3.3s3.8-2 2.1-4.5c-1.7-2.3-3-3.5 4-7.5 0 0-11 2.7-5.7 8.7z" fill="#ED8B00"/><path d="M24.9 25.4s.9.8-1 1.4c-3.6 1.1-14.9 1.4-18.1 0-1.1-.5 1-1.2 1.7-1.3.7-.2 1.1-.1 1.1-.1-1.3-.9-8.1 1.8-3.5 2.5 12.6 2 23-.9 19.8-2.5zM12.3 16s-5.7 1.4-2 1.9c1.5.2 4.6.2 7.5-.1 2.3-.2 4.7-.6 4.7-.6s-.8.3-1.4.7c-5.8 1.5-16.9.8-13.7-.7 2.7-1.3 4.9-1.2 4.9-1.2z" fill="#5382A1"/><path d="M16.1 9.6c-1.2-2.2 1.8-4.5 1.8-4.5s-3.5 1-4.2 3.8c-.5 2.1 1.6 3.5 1.2 6.2 0 0 2.7-2.5 1.2-5.5z" fill="#ED8B00"/></svg>`
+          },
+          {
+            name: 'JavaScript',
+            tag: 'Web Logic',
+            color: '#F7DF1E',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4" fill="#F7DF1E"/><path d="M19.8 23.2c.6 1 1.4 1.7 2.8 1.7 1.2 0 1.9-.6 1.9-1.4 0-1-.8-1.3-2.1-1.9l-.7-.3c-2.1-.9-3.4-2-3.4-4.3 0-2.1 1.6-3.8 4.2-3.8 1.8 0 3.1.6 4.1 2.3l-2.2 1.4c-.5-.9-1-1.2-1.8-1.2-.8 0-1.4.5-1.4 1.2 0 .9.5 1.2 1.8 1.8l.7.3c2.4 1 3.8 2.1 3.8 4.4 0 2.6-2 4-4.7 4-2.6 0-4.3-1.2-5.2-2.9l2.2-1.3zm-9.4.2c.4.8.8 1.5 1.8 1.5.9 0 1.5-.4 1.5-1.7v-9.6h2.8v9.7c0 2.9-1.7 4.2-4.2 4.2-2.3 0-3.6-1.2-4.2-2.6l2.3-1.5z" fill="#18181D"/></svg>`
+          },
+          {
+            name: 'C',
+            tag: 'Systems',
+            color: '#A8B9CC',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5L28 9.4v13.2L16 29.5 4 22.6V9.4L16 2.5z" fill="#283593"/><path d="M28 9.4v13.2L16 29.5V16l12-6.6z" fill="#3949AB" opacity="0.55"/><path d="M21.4 19.3A6.5 6.5 0 1116 9.5c2.4 0 4.6 1.3 5.7 3.3l-3.1 1.8A3 3 0 1016 19a3 3 0 002.6-1.5l2.8 1.8z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'C++',
+            tag: 'Systems / OOP',
+            color: '#00599C',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5L28 9.4v13.2L16 29.5 4 22.6V9.4L16 2.5z" fill="#00599C"/><path d="M28 9.4v13.2L16 29.5V16l12-6.6z" fill="#004482" opacity="0.7"/><path d="M17.9 19.2a6.2 6.2 0 11-5.2-9.5c2.2 0 4.2 1.1 5.3 2.9l-2.7 1.6a3.1 3.1 0 100 3.4l2.6 1.6z" fill="#FFFFFF"/><path d="M21.3 13.5h1.1v1.7H24v1.1h-1.6V18h-1.1v-1.7h-1.6v-1.1h1.6v-1.7zm4.5 0h1.1v1.7h1.6v1.1h-1.6V18h-1.1v-1.7h-1.6v-1.1h1.6v-1.7z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'C#',
+            tag: '.NET / Apps',
+            color: '#9B4F96',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2.5L28 9.4v13.2L16 29.5 4 22.6V9.4L16 2.5z" fill="#68217A"/><path d="M28 9.4v13.2L16 29.5V16l12-6.6z" fill="#9B4F96" opacity="0.45"/><path d="M18.3 19.2a6.2 6.2 0 11-5.2-9.5c2.2 0 4.2 1.1 5.3 2.9l-2.7 1.6a3.1 3.1 0 100 3.4l2.6 1.6z" fill="#FFFFFF"/><path d="M22.2 12.7l-.5 2h1.5l.5-2h1.1l-.5 2h1.3v1.1h-1.6l-.3 1.2h1.4v1.1h-1.7l-.5 2h-1.1l.5-2H21l-.5 2h-1.1l.5-2h-1.2V17h1.5l.3-1.2h-1.3v-1.1h1.6l.5-2h1.1zm-1 3.1l-.3 1.2h1.5l.3-1.2h-1.5z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'TypeScript',
+            tag: 'Typed JS',
+            color: '#3178C6',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4" fill="#3178C6"/><path d="M17.6 16.2h-3.4v10.2h-2.9V16.2H7.9v-2.4h9.7v2.4zm1.5 7.4c.5.9 1.4 1.5 2.7 1.5 1.1 0 1.8-.5 1.8-1.2 0-.9-.7-1.2-2-1.7l-.7-.3c-2-.8-3.2-1.8-3.2-3.9 0-2 1.5-3.4 3.9-3.4 1.7 0 2.9.6 3.7 2l-2 1.3c-.4-.7-.9-1.1-1.7-1.1-.8 0-1.3.5-1.3 1.1 0 .8.5 1.1 1.7 1.6l.7.3c2.3.9 3.6 1.9 3.6 4.1 0 2.3-1.9 3.6-4.4 3.6-2.5 0-4-1.1-4.8-2.6l2-1.3z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'Firebase',
+            tag: 'BaaS / Auth',
+            color: '#FFCA28',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6.8 23.6L10.7 3.9c.2-.9 1.5-1.1 1.9-.2l3.8 7.2-9.6 12.7z" fill="#FFA000"/><path d="M6.8 23.6l9.8-12.5 4.2-4c.6-.6 1.6-.2 1.8.6L25.2 23.6 16 28.9l-9.2-5.3z" fill="#FFCA28"/><path d="M6.8 23.6L16 28.9l9.2-5.3-5.3-11.2L6.8 23.6z" fill="#F57C00" opacity="0.55"/></svg>`
+          },
+          {
+            name: 'Supabase',
+            tag: 'Database / Auth',
+            color: '#3ECF8E',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M18.6 28.2c-.8 1-2.4.4-2.4-.8V17.6h10.5c1.5 0 2.3 1.7 1.4 2.9L18.6 28.2z" fill="#3ECF8E"/><path d="M13.4 3.8c.8-1 2.4-.4 2.4.8v9.8H5.3c-1.5 0-2.3-1.7-1.4-2.9l9.5-7.7z" fill="#24B47E"/></svg>`
+          },
+          {
+            name: 'JSON',
+            tag: 'Data Format',
+            color: '#D2FF3F',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M11.6 6C8.8 6 7.5 7.4 7.5 10.1v2.6c0 1.4-.7 2.2-2.2 2.4v1.8c1.5.2 2.2 1 2.2 2.4v2.6c0 2.7 1.3 4.1 4.1 4.1h1.3v-2.6h-.9c-1.3 0-1.9-.6-1.9-2V19c0-1.6-.6-2.5-1.9-3 1.3-.5 1.9-1.4 1.9-3v-2.4c0-1.4.6-2 1.9-2h.9V6h-1.3zm8.8 0h-1.3v2.6h.9c1.3 0 1.9.6 1.9 2V13c0 1.6.6 2.5 1.9 3-1.3.5-1.9 1.4-1.9 3v2.4c0 1.4-.6 2-1.9 2h-.9V26h1.3c2.8 0 4.1-1.4 4.1-4.1v-2.6c0-1.4.7-2.2 2.2-2.4v-1.8c-1.5-.2-2.2-1-2.2-2.4v-2.6c0-2.7-1.3-4.1-4.1-4.1z" fill="#F4F1EA"/><circle cx="13.5" cy="19.5" r="1.6" fill="#D2FF3F"/><circle cx="18.5" cy="12.5" r="1.6" fill="#D2FF3F"/></svg>`
+          },
+          {
+            name: 'Visual Basic',
+            tag: 'Desktop / .NET',
+            color: '#6C3AB5',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="4" width="26" height="24" rx="5" fill="#5C2D91"/><path d="M8.5 10.2h2.7l2.5 8.5 2.5-8.5h2.7l-3.9 11.6h-2.6L8.5 10.2zm11.2 0h4.5c2.2 0 3.5 1 3.5 2.9 0 1.2-.6 2.1-1.6 2.5 1.3.4 2 1.4 2 2.8 0 2.1-1.5 3.4-3.9 3.4h-4.5V10.2zm2.5 4.5h1.8c.9 0 1.4-.4 1.4-1.2 0-.8-.5-1.2-1.4-1.2h-1.8v2.4zm0 4.9h2c1 0 1.6-.5 1.6-1.4 0-.9-.6-1.4-1.6-1.4h-2v2.8z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'GitHub',
+            tag: 'Version Control',
+            color: '#F4F1EA',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 3C8.82 3 3 8.82 3 16c0 5.75 3.72 10.62 8.89 12.34.65.12.89-.28.89-.63v-2.2c-3.62.79-4.38-1.74-4.38-1.74-.59-1.5-1.44-1.9-1.44-1.9-1.18-.81.09-.79.09-.79 1.3.09 1.99 1.34 1.99 1.34 1.16 1.99 3.04 1.41 3.78 1.08.12-.84.45-1.41.82-1.74-2.89-.33-5.93-1.44-5.93-6.43 0-1.42.51-2.58 1.34-3.49-.13-.33-.58-1.65.13-3.44 0 0 1.09-.35 3.57 1.33a12.4 12.4 0 016.5 0c2.48-1.68 3.57-1.33 3.57-1.33.71 1.79.26 3.11.13 3.44.83.91 1.34 2.07 1.34 3.49 0 5-3.04 6.1-5.94 6.42.47.4.88 1.19.88 2.4v3.56c0 .35.24.75.9.63C25.28 26.62 29 21.75 29 16c0-7.18-5.82-13-13-13z" fill="#F4F1EA"/></svg>`
+          },
+          {
+            name: 'Vercel',
+            tag: 'Deploy / Edge',
+            color: '#FFFFFF',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5L29 27H3L16 5z" fill="#FFFFFF"/></svg>`
+          },
+          {
+            name: 'Cloudflare',
+            tag: 'Pages / DNS',
+            color: '#F38020',
+            icon: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M22.8 22.8l.9-3c.3-1-.4-1.8-1.4-1.8H11.6a3.9 3.9 0 01-3.8-4.7 4 4 0 013.9-3.1h.3A5.8 5.8 0 0123 11.7c0 .2 0 .4-.1.6 2.1.2 3.8 2 3.8 4.2 0 1.4-.7 2.7-1.8 3.5l-.6 2.8h-1.5z" fill="#F38020"/><path d="M23.5 12.9c2.5 0 4.5 2 4.5 4.4 0 2.4-2 4.4-4.5 4.4H8.8c-2.6 0-4.8-2.1-4.8-4.7 0-2.2 1.6-4.1 3.7-4.6.5-3 3.1-5.4 6.3-5.4 2.7 0 5 1.7 5.9 4 .4-.1.8-.2 1.3-.2 1.1 0 1.8.8 2.3 2.1z" fill="#F38020" opacity="0.25"/><path d="M23.2 21.8c2.6 0 4.8-2 4.8-4.6 0-2.4-1.9-4.4-4.3-4.6-.4 0-.7.2-.8.6l-.5 1.7c-.2.7-.8 1.2-1.5 1.2H11.2c-1 0-1.9.8-1.9 1.8 0 1 .9 1.8 1.9 1.8h12zm2.5-4.3c0 1.3-1 2.4-2.3 2.5l.6-2.1c.2-.6.8-1 1.4-1 .2 0 .3.3.3.6z" fill="#FAAD3F"/></svg>`
+          }
+        ],
+        workflow: [
+          { num: 'STEP 01', title: 'Scope & Architecture', desc: 'Map the core user flow, data sources, APIs, and responsive darkroom layout before writing code.' },
+          { num: 'STEP 02', title: 'Build & Integrate', desc: 'Develop fast, modular frontend interfaces paired with real API feeds, live maps, and resilient error handling.' },
+          { num: 'STEP 03', title: 'Ship & Iterate', desc: 'Deploy live on Cloudflare Pages, GitHub Pages, or Render with CI/CD pipelines and mobile optimization.' }
+        ],
+        ctaTitle: 'Need a custom web or desktop',
+        ctaEm: 'app built?'
+      },
+      'followers-boost': {
+        slug: 'followers-boost',
+        num: '02',
+        shortLabel: 'Boost',
+        title: 'Followers Boost',
+        italicWord: 'growth.',
+        dirLabel: 'DIR 02 // /followers-boost',
+        accent: 'var(--orange)',
+        glow: 'rgba(255, 77, 41, 0.16)',
+        lead: 'Dedicated social growth & engagement portfolio showcasing BoostPulse SMM systems, campaign tracking dashboards, and all-platform likes & followers boost workflows across Facebook, TikTok, Instagram, and YouTube.',
+        stats: [
+          { value: '04', label: 'Major Social Platforms' },
+          { value: 'FB•TT•IG•YT', label: 'Unified Coverage' },
+          { value: 'LIVE', label: 'Campaign Tracking Flow' }
+        ],
+        projects: [
+          PROJECTS.find(p => p.id === 'boostpulse-smm'),
+          {
+            id: 'campaign-tracker-concept',
+            num: '02',
+            title: 'Multi-Platform Growth Panel',
+            category: 'boost',
+            categoryLabel: 'Order Queue & Engagement Analytics',
+            year: '2026',
+            role: 'System & UI Designer',
+            status: 'Portfolio Showcase',
+            url: 'https://github.com/watchflixer',
+            desc: 'Streamlined campaign dashboard organizing likes, followers, views, and reach orders with clean status badges and mobile-first controls for creators and small pages.',
+            highlights: [
+              'Centralized view for Facebook, TikTok, Instagram, and YouTube campaigns.',
+              'Fast order logging with status stages from queued to active to completed.',
+              'Readable darkroom metrics cards designed for mobile checks on the go.'
+            ],
+            stack: ['Dashboard UI', 'Facebook', 'TikTok', 'Instagram', 'YouTube'],
+            mockup: `
+              <div class="ui-mockup mock-boost">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime);">
+                  <span>CAMPAIGNS // QUEUE</span><span>4 PLATFORMS</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+                  <div style="border:1px solid rgba(255,77,41,0.35); border-radius:8px; padding:10px; background:rgba(255,77,41,0.08);">
+                    <div style="font-family:var(--font-mono); font-size:8px; color:var(--orange);">TIKTOK</div>
+                    <div style="font-family:var(--font-display); font-size:18px; font-weight:800;">LIKES +</div>
+                  </div>
+                  <div style="border:1px solid rgba(210,255,63,0.35); border-radius:8px; padding:10px; background:rgba(210,255,63,0.07);">
+                    <div style="font-family:var(--font-mono); font-size:8px; color:var(--lime);">FACEBOOK</div>
+                    <div style="font-family:var(--font-display); font-size:18px; font-weight:800;">FOLLOW +</div>
+                  </div>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:9px; color:#D2CFC7;">STATUS: READY TO LAUNCH</div>
+              </div>`
+          },
+          {
+            id: 'creator-launch-kit',
+            num: '03',
+            title: 'Creator Visibility Playbook',
+            category: 'boost',
+            categoryLabel: 'Engagement Strategy & Turnaround Flow',
+            year: '2026',
+            role: 'Growth Systems Dev',
+            status: 'Active Service',
+            url: 'https://github.com/watchflixer',
+            desc: 'Structured social boost package workflow built to help new pages, online shops, and content creators build initial social proof quickly across platforms.',
+            highlights: [
+              'Supports Instagram reels, YouTube channels, TikTok posts, and FB pages.',
+              'Simple request intake flow so campaigns get processed fast.',
+              'Clear progress summaries for every platform campaign.'
+            ],
+            stack: ['Social Proof', 'Reels / Shorts', 'Page Growth', 'Analytics'],
+            mockup: `
+              <div class="ui-mockup mock-civic">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange);">
+                  <span>CREATOR KIT // SMM</span><span>ACTIVE</span>
+                </div>
+                <div class="boost-bars" style="height:74px;">
+                  <div class="boost-bar" style="height:40%;"></div>
+                  <div class="boost-bar" style="height:56%;"></div>
+                  <div class="boost-bar hot" style="height:74%;"></div>
+                  <div class="boost-bar" style="height:86%;"></div>
+                  <div class="boost-bar hot" style="height:98%;"></div>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">IG • YT • TT • FB READY</div>
+              </div>`
+          }
+        ],
+        services: [
+          { num: '01', title: 'Likes & Followers Boost', desc: 'Fast, organized social boost packages tailored for Facebook pages, TikTok profiles, Instagram accounts, and YouTube channels.' },
+          { num: '02', title: 'SMM Dashboard Systems', desc: 'Clean custom web interfaces to organize services, orders, pricing tiers, and campaign updates in one place.' },
+          { num: '03', title: 'Growth Trend Visuals', desc: 'Darkroom engagement summaries and visual reports that make tracking reach and momentum effortless on mobile or desktop.' }
+        ],
+        stack: ['Facebook', 'TikTok', 'Instagram', 'YouTube', 'BoostPulse SMM', 'Order Dashboards', 'Engagement Metrics', 'Mobile-First UI'],
+        workflow: [
+          { num: 'STEP 01', title: 'Pick Platform & Goal', desc: 'Select Facebook, TikTok, Instagram, or YouTube and define whether the focus is likes, followers, or views.' },
+          { num: 'STEP 02', title: 'Launch Campaign', desc: 'Queue the target post or profile through the BoostPulse workflow for quick campaign processing.' },
+          { num: 'STEP 03', title: 'Monitor Momentum', desc: 'Track progress and engagement lift with clear campaign updates and repeat-ready packages.' }
+        ],
+        ctaTitle: 'Ready to boost your page',
+        ctaEm: 'engagement?'
+      },
+      'image-to-text': {
+        slug: 'image-to-text',
+        num: '03',
+        shortLabel: 'OCR',
+        title: 'Image to Text',
+        italicWord: 'scanner.',
+        dirLabel: 'DIR 03 // /image-to-text',
+        accent: 'var(--lime)',
+        glow: 'rgba(210, 255, 63, 0.15)',
+        lead: 'Dedicated OCR & document extraction portfolio — client-side image-to-text scanners, receipt readers, and screenshot parsers built for students, freelancers, and small businesses who need instant copyable text.',
+        stats: [
+          { value: '0%', label: 'Server Upload Lag' },
+          { value: 'TXT/JSON', label: 'Instant Export Formats' },
+          { value: 'OFFLINE', label: 'Browser-Ready Scanning' }
+        ],
+        projects: [
+          PROJECTS.find(p => p.id === 'snaptext-ocr'),
+          {
+            id: 'receipt-parser-tool',
+            num: '02',
+            title: 'Receipt & Invoice Parser',
+            category: 'ocr',
+            categoryLabel: 'Printed Text Cleanup & Extraction',
+            year: '2026',
+            role: 'Creator & Frontend Dev',
+            status: 'Workflow Module',
+            url: 'https://github.com/watchflixer',
+            desc: 'Focused extraction workflow for turning crumpled receipt photos and printed invoices into structured line items, totals, and editable notes right inside the browser.',
+            highlights: [
+              'Pre-processing via Canvas API to sharpen contrast on low-light phone photos.',
+              'Line-break and whitespace cleanup for copy-paste into spreadsheets or docs.',
+              'One-click copy and plain TXT / JSON output support.'
+            ],
+            stack: ['Canvas API', 'Tesseract.js', 'Regex Cleanup', 'JSON Export'],
+            mockup: `
+              <div class="ui-mockup mock-ocr">
+                <div style="display:flex; justify-content:space-between; font-size:9px; color:var(--orange);">
+                  <span>RECEIPT PARSER</span><span>CLEANED</span>
+                </div>
+                <div class="ocr-scanline"></div>
+                <div style="border:1px solid rgba(244,241,234,0.18); border-radius:8px; padding:11px; font-size:9px; line-height:1.65; color:#D2CFC7;">
+                  <div>STORE: MONTALBAN SUPPLY</div>
+                  <div>DATE: 2026-12-18</div>
+                  <div style="color:var(--lime);">OUTPUT: READY TO COPY</div>
+                </div>
+                <div style="font-size:9px; color:var(--ink-muted);">AUTO-CONTRAST PIPELINE</div>
+              </div>`
+          },
+          {
+            id: 'note-screenshot-ocr',
+            num: '03',
+            title: 'Notes & Screenshot Extractor',
+            category: 'ocr',
+            categoryLabel: 'Study & Freelance Text Capture',
+            year: '2026',
+            role: 'Solo Developer',
+            status: 'Active Concept',
+            url: 'https://github.com/watchflixer',
+            desc: 'Drop-in screenshot-to-text helper designed for students and freelancers capturing slides, chat messages, or printed handouts without retyping a single sentence.',
+            highlights: [
+              'Drag-and-drop or mobile camera upload straight into browser memory.',
+              'Fast preview pane showing side-by-side image and extracted editable text.',
+              'Zero-account friction for immediate everyday use.'
+            ],
+            stack: ['JavaScript', 'Tesseract.js', 'Clipboard API', 'Offline-First'],
+            mockup: `
+              <div class="ui-mockup mock-ocr">
+                <div style="display:flex; justify-content:space-between; font-size:9px; color:var(--lime);">
+                  <span>NOTES OCR // DROP</span><span>INSTANT</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div style="border:1px dashed rgba(244,241,234,0.28); border-radius:8px; padding:12px; font-size:8px; color:var(--ink-muted);">[ IMG INPUT ]<br/>SLIDE_07.JPG</div>
+                  <div style="border:1px solid rgba(210,255,63,0.4); border-radius:8px; padding:12px; font-size:8px; color:var(--lime);">[ CLEAN TEXT ]<br/>READY ↗</div>
+                </div>
+                <div style="font-size:9px; color:var(--ink-muted);">1-TAP COPY TO CLIPBOARD</div>
+              </div>`
+          }
+        ],
+        services: [
+          { num: '01', title: 'Client-Side OCR Apps', desc: 'Private, browser-native image-to-text tools powered by Tesseract.js so users can extract text without slow server uploads.' },
+          { num: '02', title: 'Receipt & Form Scanning', desc: 'Image enhancement pipelines using Canvas API to boost clarity on mobile photos of receipts, handouts, and printed forms.' },
+          { num: '03', title: 'Formatting & Export', desc: 'Smart cleanup routines with one-tap copy, TXT downloads, and structured JSON output ready for spreadsheets or apps.' }
+        ],
+        stack: ['Tesseract.js', 'Canvas API', 'Clipboard API', 'JavaScript', 'Offline-First', 'Regex Cleanup', 'TXT / JSON Export', 'Mobile Camera UI'],
+        workflow: [
+          { num: 'STEP 01', title: 'Capture or Upload', desc: 'Take a photo of a receipt, document, or slide — or drop a screenshot directly into the browser scanner.' },
+          { num: 'STEP 02', title: 'Enhance & Extract', desc: 'Process locally in the browser with contrast adjustments and optical character recognition.' },
+          { num: 'STEP 03', title: 'Clean & Export', desc: 'Review the extracted text, copy in one tap, or export cleanly as TXT or JSON.' }
+        ],
+        ctaTitle: 'Want a fast OCR tool for your',
+        ctaEm: 'workflow?'
+      },
+      '3d-create': {
+        slug: '3d-create',
+        num: '04',
+        shortLabel: '3D',
+        title: '3D Create',
+        italicWord: 'characters.',
+        dirLabel: 'DIR 04 // /3d-create',
+        accent: 'var(--orange)',
+        glow: 'rgba(255, 77, 41, 0.16)',
+        lead: 'Character-focused 3D portfolio built for real-time web presentation — featuring high-detail GLB character builds, calibrated darkroom lighting, and browser-ready inspection engineered to solve heavy mesh, framing, and rendering bottlenecks.',
+        stats: [
+          { value: '03', label: 'Featured 3D Character Builds' },
+          { value: '3.5M+', label: 'Total Triangles Showcased' },
+          { value: 'GLB / WebGL', label: 'Interactive Browser Pipeline' }
+        ],
+        projects: [
+          {
+            id: 'hooded-shadowblade',
+            num: '01',
+            title: 'Hooded Shadowblade',
+            category: '3d',
+            categoryLabel: 'Stealth Character • Dual-Blade GLB',
+            year: '2026',
+            role: '3D Character Artist',
+            status: 'Live GLB • 14.58 MB',
+            url: 'https://github.com/watchflixer',
+            desc: 'A hooded stealth assassin sculpted with layered armor straps, draped cloth folds, and twin curved blades—balanced so crisp metallic edges and dark fabrics stay legible under dramatic darkroom lighting.',
+            highlights: [
+              'Problem: Dark hooded fabrics and curved steel blades easily lose edge separation on dark portfolio backdrops.',
+              'Solution: Calibrated ACES Filmic tone mapping with soft front fill and warm/lime rim separation so silhouette and straps stay razor-sharp.',
+              'Specs: 394,715 vertices • 690,949 triangles • 1 mesh • 14.58 MB self-contained GLB.'
+            ],
+            stack: ['GLB', 'Three.js', 'PBR Materials', 'Darkroom Lighting'],
+            mockup: `
+              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+                  <span>PROJECT 01 // STEALTH</span><span>14.58 MB</span>
+                </div>
+                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Hooded Shadowblade</div>
+                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">Hooded-Shadowblade.glb</div>
+                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">394,715</strong></div>
+                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">690,949</strong></div>
+                </div>
+              </div>`
+          },
+          {
+            id: 'crimson-tie-operative',
+            num: '02',
+            title: 'Crimson Tie Operative',
+            category: '3d',
+            categoryLabel: 'Tactical Uniform • High-Poly GLB',
+            year: '2026',
+            role: '3D Character Artist & Dev',
+            status: 'Live GLB • 44.33 MB',
+            url: 'https://github.com/watchflixer',
+            desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
+            highlights: [
+              'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
+              'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
+              'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 44.33 MB self-contained GLB.'
+            ],
+            stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
+            mockup: `
+              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+                  <span>PROJECT 02 // UNIFORM</span><span>44.33 MB</span>
+                </div>
+                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Crimson Tie Operative</div>
+                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">meshy-model-2026-12-15...glb</div>
+                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
+                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
+                </div>
+              </div>`
+          },
+          {
+            id: 'watchflixer-operative',
+            num: '03',
+            title: 'Watchflixer Operative',
+            category: '3d',
+            categoryLabel: 'Combat Unit • Tactical GLB',
+            year: '2026',
+            role: '3D Character Artist',
+            status: 'Live GLB • 25.58 MB',
+            url: 'https://github.com/watchflixer',
+            desc: 'A grounded olive tactical combat operative featuring utility pouches, knee guards, thigh holster, and laced combat boots—lit to preserve muted fabric variation and sharp structural gear seams.',
+            highlights: [
+              'Problem: Muted olive palettes and tactical matte surfaces often flatten out and blend into dark backgrounds under generic studio lights.',
+              'Solution: Tuned directional key lighting with neutral fill and disciplined camera framing so every buckle, strap, and boot contour reads clearly at full height.',
+              'Specs: 686,176 vertices • 1,222,330 triangles • 1 mesh • 25.58 MB self-contained GLB.'
+            ],
+            stack: ['GLB', 'Tactical Asset', 'Studio Lighting', 'Orbit Controls'],
+            mockup: `
+              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+                  <span>PROJECT 03 // COMBAT</span><span>25.58 MB</span>
+                </div>
+                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Watchflixer Operative</div>
+                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">watchflixer12.glb</div>
+                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">686,176</strong></div>
+                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,222,330</strong></div>
+                </div>
+              </div>`
+          }
+        ],
+        problems: [
+          {
+            num: '01',
+            title: 'Heavy High-Poly GLB Files',
+            problem: '40+ MB character sculpts lag low-end devices, drain idle GPU, or fail strict web upload limits.',
+            solution: 'Built an 80 MB-capable upload pipeline with permanent server + IndexedDB caching and on-demand WebGL rendering that stays silent when idle.'
+          },
+          {
+            num: '02',
+            title: 'Crushed Shadows & Flat Detail',
+            problem: 'Dark outfits, hoods, straps, and muted tactical gear disappear into black darkroom backgrounds.',
+            solution: 'Dialed in an ACES Filmic lighting rig combining a clean front key, soft neutral fill, and subtle warm/lime rim lights for sharp material separation.'
+          },
+          {
+            num: '03',
+            title: 'Clipped or Tiny Model Framing',
+            problem: 'Standing 3D characters load off-center, tilted, or awkwardly cropped across different screen sizes.',
+            solution: 'Implemented one-pass mesh normalization paired with FOV-locked straight-on camera math that frames every character full-body and re-fits on resize.'
+          }
+        ],
+        services: [
+          { num: '01', title: '3D Character Creation', desc: 'Custom stylized, tactical, and stealth 3D character models crafted with crisp silhouettes, layered gear, and clean GLB delivery ready for showcase or production.' },
+          { num: '02', title: 'Interactive GLB Web Viewers', desc: 'Tailored browser-based Three.js viewers featuring orbit, zoom, pan, wireframe inspection, studio lighting toggles, live mesh stats, and persistent uploads.' },
+          { num: '03', title: 'Darkroom Lookdev & Framing', desc: 'High-contrast ACES lighting rigs, edge rim separation, and full-body viewport composition designed to make 3D assets look sharp on every screen size.' }
+        ],
+        stack: ['Blender', 'Three.js', 'WebGL', 'GLB / GLTF', 'PBR Materials', 'ACES Lighting', 'Orbit Controls', 'Mesh Inspection', 'Lookdev', 'IndexedDB Cache'],
+        workflow: [
+          { num: 'STEP 01', title: 'Reference & Silhouette', desc: 'Lock down character proportions, costume layers, palette, and pose so the model reads clearly from every angle.' },
+          { num: 'STEP 02', title: 'Build, Texture & Light', desc: 'Prepare clean GLB geometry and PBR textures, then calibrate darkroom key, fill, and rim lighting for depth.' },
+          { num: 'STEP 03', title: 'Stage & Ship on Web', desc: 'Normalize scale, frame full-body views, verify wireframe/stats in the live viewer, and publish permanently.' }
+        ],
+        ctaTitle: 'Need a 3D character or web',
+        ctaEm: 'showcase?'
+      }
+    };
+
+    const skillPageView = document.getElementById('skillPageView');
+    let activeSkillSlug = null;
+
+    function getSkillSlugFromLocation() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#/')) {
+        const slug = hash.slice(2).split('?')[0].replace(/\/+$/, '');
+        if (SKILL_PORTFOLIOS[slug]) return slug;
+      }
+      const pathSlug = (window.location.pathname || '').replace(/^\/+|\/+$/g, '');
+      if (SKILL_PORTFOLIOS[pathSlug]) return pathSlug;
+      return null;
+    }
+
+    function bindTiltCards(scope = document) {
+      scope.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          const rx = ((y / rect.height) - 0.5) * -7;
+          const ry = ((x / rect.width) - 0.5) * 7;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    function bindMagneticButtons(scope = document) {
+      scope.querySelectorAll('.magnetic').forEach(btn => {
+        if (btn.dataset.magBound) return;
+        btn.dataset.magBound = '1';
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0, 0)';
+        });
+      });
+    }
+
+    function renderSkillPortfolio(slug) {
+      const data = SKILL_PORTFOLIOS[slug];
+      if (!data) return;
+
+      const idx = SKILL_ORDER.indexOf(slug);
+      const nextSlug = SKILL_ORDER[(idx + 1) % SKILL_ORDER.length];
+      const nextData = SKILL_PORTFOLIOS[nextSlug];
+
+      skillPageView.style.setProperty('--sp-accent', data.accent);
+      skillPageView.style.setProperty('--sp-glow', data.glow);
+
+      const switcherHtml = SKILL_ORDER.map(key => {
+        const s = SKILL_PORTFOLIOS[key];
+        const isActive = key === slug ? 'active' : '';
+        return `<a href="#/${s.slug}" class="skill-nav-btn ${isActive}" data-skill-switch="${s.slug}" data-cursor="OPEN">${s.num} ${s.shortLabel}</a>`;
+      }).join('');
+
+      const statsHtml = data.stats.map(st => `
+        <div class="skill-stat-cell">
+          <div class="skill-stat-value">${st.value}</div>
+          <div class="skill-stat-label">${st.label}</div>
+        </div>
+      `).join('');
+
+      const projectsHtml = data.projects.map((p, i) => `
+        <button type="button" class="skill-project-card" data-sp-proj-idx="${i}" data-cursor="VIEW">
+          <div class="skill-project-mock">${p.mockup}</div>
+          <div class="skill-project-body">
+            <div class="skill-project-top">
+              <span>${p.num} // ${p.year}</span>
+              <span>${p.status}</span>
+            </div>
+            <h3 class="skill-project-title">${p.title}</h3>
+            <p class="skill-project-desc">${p.desc}</p>
+            <div class="skill-project-foot">
+              <span style="color:var(--ink-muted);">${p.role}</span>
+              <span class="open-txt">Case Study ↗</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      const servicesHtml = data.services.map(sv => `
+        <div class="skill-info-card">
+          <span class="skill-info-num">${sv.num} // CAPABILITY</span>
+          <h3>${sv.title}</h3>
+          <p>${sv.desc}</p>
+        </div>
+      `).join('');
+
+      const hasIconStack = data.stack.length > 0 && typeof data.stack[0] === 'object';
+      const stackHtml = hasIconStack
+        ? `<div class="skill-stack-grid">${data.stack.map(t => `
+            <div class="skill-tech-card" style="--tc:${t.color};" data-cursor="SKILL">
+              <div class="skill-tech-icon">${t.icon}</div>
+              <div class="skill-tech-info">
+                <span class="skill-tech-name">${t.name}</span>
+                <span class="skill-tech-tag">${t.tag}</span>
+              </div>
+            </div>
+          `).join('')}</div>`
+        : `<div class="skill-stack-wrap">${data.stack.map(t => `<span class="skill-stack-pill">${t}</span>`).join('')}</div>`;
+
+      const workflowHtml = data.workflow.map(w => `
+        <div class="skill-info-card">
+          <span class="skill-info-num">${w.num}</span>
+          <h3>${w.title}</h3>
+          <p>${w.desc}</p>
+        </div>
+      `).join('');
+
+      skillPageView.innerHTML = `
+        <header class="skill-page-topbar">
+          <div class="skill-topbar-left">
+            <a href="#capabilities" class="skill-back-btn" id="skillBackBtn" data-cursor="BACK">← All Folders</a>
+            <div class="skill-breadcrumb">IAN DAMGO / SKILLS / <strong>${data.title.toUpperCase()}</strong></div>
+          </div>
+          <nav class="skill-switcher" aria-label="Skill Folders">${switcherHtml}</nav>
+        </header>
+
+        <section class="skill-hero">
+          <div class="container">
+            <div class="skill-hero-meta">
+              <span class="skill-hero-dir">${data.dirLabel}</span>
+              <span class="mono-label">RODRIGUEZ, RIZAL, PH — SPECIALIST PORTFOLIO</span>
+            </div>
+            <h1 class="skill-hero-title">${data.title}<br /><em>${data.italicWord}</em></h1>
+            <div class="skill-hero-bottom">
+              <p class="skill-hero-lead">${data.lead}</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-brutal magnetic" id="skillCopyEmailBtn" style="background:var(--sp-accent); color:var(--bg);" data-cursor="COPY">Hire for ${data.shortLabel}</button>
+                <a href="https://github.com/watchflixer" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-ghost magnetic" data-cursor="OPEN">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="skill-stats-strip">${statsHtml}</div>
+
+        ${slug === '3d-create' ? `
+        <section class="skill-section" id="glbReaderSection">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( 00 ) — Interactive Showcase</div>
+                <h2 class="section-title">Project 3D <em>GLB</em></h2>
+              </div>
+              <p class="mono-label" style="max-width:380px;">Inspect my three featured 3D character projects live — orbit, zoom, inspect wireframes, or drop in a .glb / .gltf review file.</p>
+            </div>
+            <div id="glbViewerRoot"></div>
+          </div>
+        </section>` : ''}
+
+        <section class="skill-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( 01 ) — Case Studies</div>
+                <h2 class="section-title">${slug === '3d-create' ? 'Three 3D <em>projects</em>' : 'Featured <em>works</em>'}</h2>
+              </div>
+              <p class="mono-label">${data.projects.length} curated ${slug === '3d-create' ? 'character builds' : 'items'} — click any card for problem &amp; solution details.</p>
+            </div>
+            <div class="skill-projects-grid">${projectsHtml}</div>
+          </div>
+        </section>
+
+        ${data.problems && data.problems.length ? `
+        <section class="skill-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( 02 ) — Problem → Solution</div>
+                <h2 class="section-title">3D challenges <em>solved</em></h2>
+              </div>
+              <p class="mono-label" style="max-width:360px;">Real production issues encountered while bringing high-poly GLB characters to the web — and how each was engineered away.</p>
+            </div>
+            <div class="skill-tri-grid">${data.problems.map(pr => `
+              <div class="skill-info-card">
+                <span class="skill-info-num">${pr.num} // PROBLEM → SOLUTION</span>
+                <h3>${pr.title}</h3>
+                <div class="skill-ps-row">
+                  <span class="skill-ps-label">Problem</span>
+                  <p>${pr.problem}</p>
+                </div>
+                <div class="skill-ps-row">
+                  <span class="skill-ps-label sol">Solution</span>
+                  <p>${pr.solution}</p>
+                </div>
+              </div>
+            `).join('')}</div>
+          </div>
+        </section>` : ''}
+
+        <section class="skill-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( ${data.problems && data.problems.length ? '03' : '02'} ) — What I Offer</div>
+                <h2 class="section-title">${slug === '3d-create' ? '3D <em>services</em>' : 'Core <em>services</em>'}</h2>
+              </div>
+            </div>
+            <div class="skill-tri-grid">${servicesHtml}</div>
+          </div>
+        </section>
+
+        <section class="skill-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( ${data.problems && data.problems.length ? '04' : '03'} ) — Toolkit</div>
+                <h2 class="section-title">Tech &amp; <em>stack</em></h2>
+              </div>
+              <p class="mono-label">${data.stack.length} ${hasIconStack ? 'languages, databases &amp; platforms' : 'core tools'}</p>
+            </div>
+            ${stackHtml}
+          </div>
+        </section>
+
+        <section class="skill-section">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <div class="mono-label" style="margin-bottom:0.75rem;">( ${data.problems && data.problems.length ? '05' : '04'} ) — How I Work</div>
+                <h2 class="section-title">${slug === '3d-create' ? 'Production <em>flow</em>' : 'Process &amp; <em>flow</em>'}</h2>
+              </div>
+            </div>
+            <div class="skill-tri-grid">${workflowHtml}</div>
+          </div>
+        </section>
+
+        <section class="skill-cta-band">
+          <div class="container">
+            <div class="skill-cta-grid">
+              <div class="skill-cta-box">
+                <div class="mono-label">DIRECT INQUIRY // ${data.title.toUpperCase()}</div>
+                <h3>${data.ctaTitle} <em>${data.ctaEm}</em></h3>
+                <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+                  <button type="button" class="btn-brutal magnetic" id="skillCopyEmailBottom" style="background:var(--sp-accent); color:var(--bg);" data-cursor="COPY">Copy Email Address</button>
+                  <button type="button" class="btn-brutal btn-ghost magnetic" id="skillBackBottom" data-cursor="BACK">← Return to All Folders</button>
+                </div>
+              </div>
+              <a href="#/${nextData.slug}" class="next-folder-card" data-skill-switch="${nextData.slug}" data-cursor="NEXT">
+                <div class="mono-label" style="color:var(--sp-accent);">NEXT FOLDER (${nextData.num} / 04) →</div>
+                <div>
+                  <div class="next-folder-name">${nextData.title}</div>
+                  <p style="margin-top:0.65rem; font-size:0.9rem; color:var(--ink-muted); line-height:1.5;">Open the dedicated ${nextData.title} portfolio directory.</p>
+                </div>
+                <div class="mono-label" style="color:var(--ink);">ENTER ${nextData.dirLabel} ↗</div>
+              </a>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // Bind interactions inside rendered skill portfolio
+      document.getElementById('skillBackBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        closeSkillPortfolio(true, true);
+      });
+      document.getElementById('skillBackBottom').addEventListener('click', () => {
+        closeSkillPortfolio(true, true);
+      });
+      document.getElementById('skillCopyEmailBtn').addEventListener('click', copyEmail);
+      document.getElementById('skillCopyEmailBottom').addEventListener('click', copyEmail);
+
+      skillPageView.querySelectorAll('[data-skill-switch]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openSkillPortfolio(el.dataset.skillSwitch, true);
+        });
+      });
+
+      skillPageView.querySelectorAll('[data-sp-proj-idx]').forEach(card => {
+        card.addEventListener('click', () => {
+          const proj = data.projects[Number(card.dataset.spProjIdx)];
+          if (proj) openDrawer(proj);
+        });
+      });
+
+      bindMagneticButtons(skillPageView);
+      bindCursorTargets();
+
+      // Mount or dispose the interactive GLB 3D Reader
+      if (slug === '3d-create') {
+        const glbRoot = document.getElementById('glbViewerRoot');
+        if (glbRoot && window.GlbViewer) {
+          window.GlbViewer.mount(glbRoot);
+        }
+      } else if (window.GlbViewer) {
+        window.GlbViewer.dispose();
+      }
+    }
+
+    function openSkillPortfolio(slug, pushHash = true) {
+      if (!SKILL_PORTFOLIOS[slug]) return;
+      closeDrawer();
+      activeSkillSlug = slug;
+      renderSkillPortfolio(slug);
+      document.body.classList.add('skill-view-active');
+      skillPageView.setAttribute('aria-hidden', 'false');
+      document.title = `${SKILL_PORTFOLIOS[slug].title} Portfolio — IAN DAMGO`;
+      if (pushHash && window.location.hash !== `#/${slug}`) {
+        history.pushState({ skill: slug }, '', `#/${slug}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      cursorLabel.textContent = '';
+      cursorRing.classList.remove('active', 'active-orange');
+    }
+
+    function closeSkillPortfolio(pushHash = true, scrollToFolders = true) {
+      closeDrawer();
+      if (window.GlbViewer) window.GlbViewer.dispose();
+      activeSkillSlug = null;
+      document.body.classList.remove('skill-view-active');
+      skillPageView.setAttribute('aria-hidden', 'true');
+      document.title = 'IAN DAMGO — Creative Developer & Architect';
+      if (pushHash) {
+        history.pushState({ skill: null }, '', scrollToFolders ? '#capabilities' : '#top');
+      }
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      if (scrollToFolders) {
+        const target = document.getElementById('capabilities');
+        if (target) {
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
+      }
+      cursorLabel.textContent = '';
+      cursorRing.classList.remove('active', 'active-orange');
+    }
+
+    // Bind main page folders
+    document.querySelectorAll('.skill-folder[data-skill]').forEach(folder => {
+      folder.addEventListener('click', (e) => {
+        e.preventDefault();
+        openSkillPortfolio(folder.dataset.skill, true);
+      });
+    });
+
+    function syncRouteFromUrl() {
+      const slug = getSkillSlugFromLocation();
+      if (slug) {
+        openSkillPortfolio(slug, false);
+      } else if (activeSkillSlug) {
+        closeSkillPortfolio(false, false);
+      }
+    }
+    window.addEventListener('hashchange', syncRouteFromUrl);
+    window.addEventListener('popstate', syncRouteFromUrl);
+
     /* INIT */
     renderProjects('all');
+    bindTiltCards(document);
+    bindMagneticButtons(document);
     bindCursorTargets();
+    syncRouteFromUrl();
+  </script>
+
+  <!-- Interactive Three.js GLB / GLTF Reader Module (04 // 3D Create) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /* Optional permanent presets: drop your .glb files in /models/ and list them here!
+       Example:
+       { id: 'my-robot', name: 'my-robot.glb', url: '/models/my-robot.glb', size: '—' }
+    */
+    const GLB_PRESETS = [];
+
+    const isSoftwareGl = (() => {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl2');
+        if (!gl) return true;
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+        const gpu = String(gl.getParameter(param));
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    })();
+
+    const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
+    const fmtBytes = (b) => {
+      if (!b || isNaN(b)) return '—';
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    function disposeObjectTree(obj) {
+      if (!obj) return;
+      obj.traverse((child) => {
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'alphaMap'].forEach((k) => {
+              if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
+            });
+            m.dispose();
+          });
+        }
+      });
+    }
+
+    function createStudioSculpture() {
+      const group = new THREE.Group();
+      group.name = 'Spatial Kinetic Sculpture (Demo)';
+
+      const slateMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.82, metalness: 0.16 });
+      const brushedMetal = new THREE.MeshStandardMaterial({ color: 0xd9d6ce, roughness: 0.28, metalness: 0.9 });
+      const housingMat = new THREE.MeshStandardMaterial({ color: 0x26262e, roughness: 0.54, metalness: 0.52 });
+      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xff4d29, roughness: 0.24, metalness: 0.82 });
+      const limeCoreMat = new THREE.MeshStandardMaterial({
+        color: 0xd2ff3f,
+        emissive: 0xd2ff3f,
+        emissiveIntensity: 0.65,
+        roughness: 0.18,
+        metalness: 0.25
+      });
+
+      // 1. Octagonal base plinth
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.32, 0.22, 8), slateMat);
+      base.position.y = 0.11;
+      base.receiveShadow = true;
+      base.castShadow = true;
+      group.add(base);
+
+      // 2. Metallic collar ring
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.86, 0.12, 32), orangeMat);
+      collar.position.y = 0.28;
+      collar.castShadow = true;
+      group.add(collar);
+
+      // 3. Pedestal neck
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.56, 24), brushedMetal);
+      neck.position.y = 0.62;
+      neck.castShadow = true;
+      group.add(neck);
+
+      // 4. Four corner fins on base
+      const finGeo = new THREE.BoxGeometry(0.12, 0.34, 0.36);
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2 + Math.PI / 4;
+        const fin = new THREE.Mesh(finGeo, housingMat);
+        fin.position.set(Math.cos(angle) * 0.96, 0.3, Math.sin(angle) * 0.96);
+        fin.rotation.y = -angle + Math.PI / 2;
+        fin.castShadow = true;
+        group.add(fin);
+      }
+
+      // 5. Floating kinetic core assembly
+      const coreRig = new THREE.Group();
+      coreRig.position.y = 1.62;
+      coreRig.userData.isCoreRig = true;
+
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), limeCoreMat);
+      core.castShadow = true;
+      coreRig.add(core);
+
+      const cage = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.66, 0),
+        new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.35, metalness: 0.85, wireframe: true })
+      );
+      coreRig.add(cage);
+
+      const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.045, 20, 72), orangeMat);
+      ringOuter.rotation.x = Math.PI * 0.36;
+      ringOuter.castShadow = true;
+      ringOuter.userData.spinAxis = 'z';
+      coreRig.add(ringOuter);
+
+      const ringInner = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.032, 16, 64), brushedMetal);
+      ringInner.rotation.y = Math.PI * 0.25;
+      ringInner.rotation.x = -Math.PI * 0.28;
+      ringInner.castShadow = true;
+      ringInner.userData.spinAxis = 'y';
+      coreRig.add(ringInner);
+
+      group.add(coreRig);
+
+      // Ensure bottom sits flush at y = 0
+      const box = new THREE.Box3().setFromObject(group);
+      group.position.y -= box.min.y;
+      return group;
+    }
+
+    function measureModel(root) {
+      let vertices = 0;
+      let triangles = 0;
+      let meshes = 0;
+      root.traverse((child) => {
+        if (child.isMesh && child.geometry) {
+          meshes += 1;
+          const pos = child.geometry.attributes?.position;
+          if (pos) vertices += pos.count;
+          if (child.geometry.index) {
+            triangles += child.geometry.index.count / 3;
+          } else if (pos) {
+            triangles += pos.count / 3;
+          }
+        }
+      });
+      return {
+        vertices,
+        triangles: Math.round(triangles),
+        meshes
+      };
+    }
+
+    const ACTIVE_STORAGE_KEY = 'portfolio_glb_active_model_v1';
+    const IDB_NAME = 'portfolio-glb-db';
+    const IDB_STORE = 'models';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeClientName(rawName) {
+      const base = String(rawName || '').split(/[\\/]/).pop().trim();
+      const match = base.match(/^(.+?)(\.(glb|gltf))$/i);
+      if (!match) return null;
+      const stem = match[1]
+        .replace(/[^a-zA-Z0-9._-]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^[.-]+|[.-]+$/g, '')
+        .slice(0, 96);
+      if (!stem) return null;
+      return `${stem}${match[2].toLowerCase()}`;
+    }
+
+    function openGlbDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'name' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbPutModel(record) {
+      try {
+        const db = await openGlbDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(record);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function idbGetAllModels() {
+      try {
+        const db = await openGlbDb();
+        const rows = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return rows;
+      } catch {
+        return [];
+      }
+    }
+
+    async function idbDeleteModel(name) {
+      try {
+        const db = await openGlbDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(name);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch {
+        // ignore IDB errors
+      }
+    }
+
+    async function apiListServerModels() {
+      try {
+        const res = await fetch('/api/models', { cache: 'no-store' });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data?.models) ? data.models : [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function apiUploadModel(safeName, arrayBuffer) {
+      const res = await fetch(`/api/models?name=${encodeURIComponent(safeName)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: arrayBuffer
+      });
+      if (!res.ok) throw new Error('Server upload failed');
+      const data = await res.json();
+      return data?.model || null;
+    }
+
+    async function apiDeleteModel(safeName) {
+      try {
+        await fetch(`/api/models/${encodeURIComponent(safeName)}`, { method: 'DELETE' });
+      } catch {
+        // ignore offline server delete error
+      }
+    }
+
+    let activeSlots = [];
+    const sessionModels = [
+      { id: 'demo-sculpture', name: 'spatial-sculpture (Demo)', type: 'demo', size: 'Procedural', url: null, removable: false }
+    ];
+    let presetLoaded = false;
+
+    function slotStorageKey(slotIndex) {
+      return `portfolio_glb_active_slot_${slotIndex + 1}_v1`;
+    }
+
+    function ensurePresets() {
+      if (presetLoaded) return;
+      presetLoaded = true;
+      GLB_PRESETS.forEach((p) => {
+        if (!sessionModels.some((m) => m.id === p.id)) {
+          sessionModels.push({ id: p.id, name: p.name, type: 'url', url: p.url, size: p.size || 'Local', removable: false });
+        }
+      });
+    }
+
+    function upsertSessionModel(entry) {
+      const idx = sessionModels.findIndex((m) => m.id === entry.id || m.name.toLowerCase() === entry.name.toLowerCase());
+      if (idx !== -1) {
+        const prev = sessionModels[idx];
+        if (prev.url && prev.type === 'blob' && prev.url !== entry.url) {
+          URL.revokeObjectURL(prev.url);
+        }
+        sessionModels[idx] = { ...prev, ...entry };
+        return sessionModels[idx];
+      }
+      sessionModels.push(entry);
+      return entry;
+    }
+
+    function syncAllShelves() {
+      activeSlots.forEach((s) => s.renderShelf());
+    }
+
+    function handleDeletedAcrossSlots(removed) {
+      activeSlots.forEach((s) => s.onModelDeleted(removed));
+    }
+
+    async function hydrateSavedModels() {
+      ensurePresets();
+      const [serverModels, idbModels] = await Promise.all([
+        apiListServerModels(),
+        idbGetAllModels()
+      ]);
+
+      const serverNames = new Set();
+      serverModels.forEach((sm) => {
+        serverNames.add(sm.name.toLowerCase());
+        upsertSessionModel({
+          id: `saved:${sm.name}`,
+          name: sm.name,
+          type: 'server',
+          url: sm.url,
+          size: sm.size,
+          removable: true,
+          savedAt: sm.savedAt || 0
+        });
+      });
+
+      for (const rec of idbModels) {
+        if (!rec || !rec.name || !rec.bytes) continue;
+        if (serverNames.has(rec.name.toLowerCase())) continue;
+        const blobUrl = URL.createObjectURL(new Blob([rec.bytes], {
+          type: rec.name.endsWith('.glb') ? 'model/gltf-binary' : 'model/gltf+json'
+        }));
+        upsertSessionModel({
+          id: `saved:${rec.name}`,
+          name: rec.name,
+          type: 'blob',
+          url: blobUrl,
+          size: rec.size || fmtBytes(rec.bytes.byteLength),
+          removable: true,
+          savedAt: rec.savedAt || 0
+        });
+        apiUploadModel(rec.name, rec.bytes).catch(() => {});
+      }
+    }
+
+    const SLOT_CONFIGS = [
+      { label: '01 // Hooded Shadowblade', hint: 'Dual-blade stealth assassin • 690K tris • 14.58 MB', defaultModel: 'Hooded-Shadowblade.glb' },
+      { label: '02 // Crimson Tie Operative', hint: 'Tactical uniform character • 1.60M tris • 44.33 MB', defaultModel: 'meshy-model-2026-12-15T12-39-08-165Z.glb' },
+      { label: '03 // Watchflixer Operative', hint: 'Olive tactical combat unit • 1.22M tris • 25.58 MB', defaultModel: 'watchflixer12.glb' }
+    ];
+
+    function mountSlot(root, slotIndex, initialEntry) {
+      const storageKey = slotStorageKey(slotIndex);
+
+      root.innerHTML = `
+        <div class="glb-reader">
+          <div class="glb-toolbar">
+            <div class="glb-toolbar-group">
+              <button type="button" class="glb-btn primary" data-role="upload" data-cursor="UPLOAD">+ Load .GLB / .GLTF</button>
+              <input type="file" data-role="file" accept=".glb,.gltf" multiple hidden />
+              <button type="button" class="glb-btn" data-role="rotate" data-cursor="TOGGLE">Auto-Rotate</button>
+              <button type="button" class="glb-btn" data-role="wire" data-cursor="TOGGLE">Wireframe</button>
+              <button type="button" class="glb-btn" data-role="grid" data-cursor="TOGGLE">Grid</button>
+              <button type="button" class="glb-btn" data-role="light" data-cursor="TOGGLE">Studio Light</button>
+            </div>
+            <div class="glb-toolbar-group">
+              <button type="button" class="glb-btn" data-role="anim" disabled data-cursor="PLAY">Pause Anim</button>
+              <button type="button" class="glb-btn" data-role="reset" data-cursor="RESET">Reset View</button>
+            </div>
+          </div>
+
+          <div class="glb-viewport" data-role="viewport" data-cursor="ORBIT">
+            <div class="glb-overlay-badge" data-role="badge">● spatial-sculpture (Demo)</div>
+            <div class="glb-status-banner" data-role="status"></div>
+            <div class="glb-overlay-hint">DRAG: ORBIT • SCROLL: ZOOM • RIGHT-DRAG: PAN</div>
+            <div class="glb-drop-overlay">
+              <strong>Drop .GLB / .GLTF Here</strong>
+              <span class="mono-label">Saved permanently in Project 0${slotIndex + 1}</span>
+            </div>
+          </div>
+
+          <div class="glb-stats-bar">
+            <div class="glb-stat"><div class="glb-stat-k">Active File</div><div class="glb-stat-v" data-role="statName">Demo Sculpture</div></div>
+            <div class="glb-stat"><div class="glb-stat-k">Vertices</div><div class="glb-stat-v" data-role="statVerts">—</div></div>
+            <div class="glb-stat"><div class="glb-stat-k">Triangles</div><div class="glb-stat-v" data-role="statTris">—</div></div>
+            <div class="glb-stat"><div class="glb-stat-k">Meshes / Anims</div><div class="glb-stat-v" data-role="statMeshes">—</div></div>
+            <div class="glb-stat"><div class="glb-stat-k">File Size</div><div class="glb-stat-v" data-role="statSize">—</div></div>
+          </div>
+
+          <div class="glb-shelf" data-role="shelf"></div>
+
+          <div class="glb-tip-row">
+            <span>AUTO-SAVED PERMANENTLY TO /models/ &amp; BROWSER STORAGE (STAYS AFTER REFRESH)</span>
+            <span>SUPPORTS .GLB &amp; SELF-CONTAINED .GLTF (MAX 80 MB)</span>
+          </div>
+        </div>
+      `;
+
+      const viewport = root.querySelector('[data-role="viewport"]');
+      const uploadBtn = root.querySelector('[data-role="upload"]');
+      const fileInput = root.querySelector('[data-role="file"]');
+      const rotateBtn = root.querySelector('[data-role="rotate"]');
+      const wireBtn = root.querySelector('[data-role="wire"]');
+      const gridBtn = root.querySelector('[data-role="grid"]');
+      const lightBtn = root.querySelector('[data-role="light"]');
+      const animBtn = root.querySelector('[data-role="anim"]');
+      const resetBtn = root.querySelector('[data-role="reset"]');
+      const badgeEl = root.querySelector('[data-role="badge"]');
+      const statusEl = root.querySelector('[data-role="status"]');
+      const shelfEl = root.querySelector('[data-role="shelf"]');
+
+      const scene = new THREE.Scene();
+      const width = Math.max(viewport.clientWidth, 300);
+      const height = Math.max(viewport.clientHeight, 300);
+
+      const camera = new THREE.PerspectiveCamera(42, width / height, 0.05, 200);
+      camera.position.set(3.4, 2.35, 3.8);
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      viewport.appendChild(renderer.domElement);
+
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      pmremGenerator.dispose();
+
+      // Lighting rig (Clean front-lit darkroom default matching showcase framing)
+      const hemiLight = new THREE.HemisphereLight(0xf8f6f0, 0x22222a, 1.05);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
+      keyLight.position.set(1.6, 4.5, 6.2);
+      keyLight.castShadow = !isSoftwareGl;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.bias = -0.0004;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xeef2ff, 0.9);
+      fillLight.position.set(-2.6, 2.2, 4.4);
+      scene.add(fillLight);
+
+      const rimOrange = new THREE.DirectionalLight(0xff4d29, 0.72);
+      rimOrange.position.set(-4.2, 3.0, -3.8);
+      scene.add(rimOrange);
+
+      const rimLime = new THREE.DirectionalLight(0xd2ff3f, 0.5);
+      rimLime.position.set(3.8, 2.0, -4.2);
+      scene.add(rimLime);
+
+      const grid = new THREE.GridHelper(10, 20, 0xff4d29, 0x2c2c36);
+      grid.position.y = 0;
+      grid.visible = false;
+      scene.add(grid);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 1.175, 0);
+      controls.enableDamping = !isSoftwareGl;
+      controls.dampingFactor = 0.06;
+      controls.autoRotate = false;
+      controls.autoRotateSpeed = 1.1;
+      controls.maxDistance = 30;
+      controls.minDistance = 0.6;
+      controls.update();
+
+      const loader = new GLTFLoader();
+      const clock = new THREE.Clock();
+
+      let currentObject = null;
+      let mixer = null;
+      let animPlaying = true;
+      let wireframeOn = false;
+      let studioLightOn = false;
+      let autoRotateOn = false;
+      let userHasOrbited = false;
+      let activeId = sessionModels[0].id;
+      let rafId = 0;
+      let renderBusy = false;
+      let renderDirty = false;
+      let disposed = false;
+
+      controls.addEventListener('start', () => {
+        userHasOrbited = true;
+      });
+
+      function setStatus(msg, isError = false, autoHideMs = 0) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.classList.toggle('error', isError);
+        statusEl.classList.toggle('show', Boolean(msg));
+        if (autoHideMs > 0) {
+          window.setTimeout(() => {
+            if (!disposed && statusEl.textContent === msg) statusEl.classList.remove('show');
+          }, autoHideMs);
+        }
+      }
+
+      function applyWireframe() {
+        if (!currentObject) return;
+        currentObject.traverse((child) => {
+          if (child.isMesh && child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => {
+              if (child.userData.origWire === undefined) child.userData.origWire = Boolean(m.wireframe);
+              m.wireframe = wireframeOn ? true : child.userData.origWire;
+              m.needsUpdate = true;
+            });
+          }
+        });
+      }
+
+      function normalizeObject(obj) {
+        const box = new THREE.Box3().setFromObject(obj);
+        if (box.isEmpty()) return;
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+        const scale = 2.35 / maxDim;
+        obj.scale.multiplyScalar(scale);
+
+        // Recalculate after scaling so model sits centered with bottom flush at y=0
+        const scaledBox = new THREE.Box3().setFromObject(obj);
+        const scaledCenter = new THREE.Vector3();
+        scaledBox.getCenter(scaledCenter);
+
+        obj.position.x -= scaledCenter.x;
+        obj.position.z -= scaledCenter.z;
+        obj.position.y -= scaledBox.min.y;
+      }
+
+      function fitCameraToObject(obj) {
+        if (!obj) return;
+        const box = new THREE.Box3().setFromObject(obj);
+        if (box.isEmpty()) return;
+
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const aspect = Math.max(camera.aspect, 0.25);
+        const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+
+        // Frame straight-on full body filling ~93% vertically (matching showcase shots) without clipping width
+        const fitHeightDist = (size.y / 0.93) / (2 * Math.tan(vFov / 2));
+        const fitWidthDist = (size.x / 0.84) / (2 * Math.tan(hFov / 2));
+        const dist = Math.max(fitHeightDist, fitWidthDist) + size.z * 0.5;
+
+        controls.target.set(center.x, center.y, center.z);
+        camera.position.set(center.x, center.y, center.z + dist);
+        controls.minDistance = Math.max(dist * 0.22, 0.35);
+        controls.maxDistance = Math.max(dist * 4.5, 10);
+        camera.lookAt(center);
+        controls.update();
+      }
+
+      function updateStats(entry, obj, animCount = 0) {
+        const metrics = measureModel(obj);
+        root.querySelector('[data-role="statName"]').textContent = entry.name;
+        root.querySelector('[data-role="statVerts"]').textContent = fmtNum(metrics.vertices);
+        root.querySelector('[data-role="statTris"]').textContent = fmtNum(metrics.triangles);
+        root.querySelector('[data-role="statMeshes"]').textContent = `${metrics.meshes} / ${animCount}`;
+        root.querySelector('[data-role="statSize"]').textContent = entry.size || '—';
+        badgeEl.textContent = `● ${entry.name}`;
+      }
+
+      function renderShelf() {
+        shelfEl.innerHTML = `<span class="glb-shelf-label">Saved Models (${String(sessionModels.length).padStart(2, '0')}):</span>` +
+          sessionModels.map((m) => {
+            const safeId = escapeHtml(m.id);
+            const safeName = escapeHtml(m.name);
+            return `
+              <span class="glb-model-chip ${m.id === activeId ? 'active' : ''}" data-glb-id="${safeId}" data-cursor="LOAD">
+                <span>${safeName}</span>
+                ${m.removable ? `<button type="button" class="glb-model-remove" data-glb-remove="${safeId}" title="Delete permanently">×</button>` : ''}
+              </span>
+            `;
+          }).join('');
+
+        shelfEl.querySelectorAll('[data-glb-id]').forEach((chip) => {
+          chip.addEventListener('click', (e) => {
+            if (e.target.closest('[data-glb-remove]')) return;
+            const entry = sessionModels.find((x) => x.id === chip.dataset.glbId);
+            if (entry) loadEntry(entry);
+          });
+        });
+
+        shelfEl.querySelectorAll('[data-glb-remove]').forEach((btn) => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.glbRemove;
+            const idx = sessionModels.findIndex((x) => x.id === id);
+            if (idx === -1) return;
+            const [removed] = sessionModels.splice(idx, 1);
+            if (removed.url && removed.type === 'blob') URL.revokeObjectURL(removed.url);
+
+            const safeName = sanitizeClientName(removed.name);
+            if (safeName) {
+              await Promise.allSettled([idbDeleteModel(safeName), apiDeleteModel(safeName)]);
+            }
+            SLOT_CONFIGS.forEach((_, sIdx) => {
+              try {
+                const k = slotStorageKey(sIdx);
+                if (localStorage.getItem(k) === removed.name) localStorage.removeItem(k);
+              } catch {}
+            });
+            try {
+              if (localStorage.getItem(ACTIVE_STORAGE_KEY) === removed.name) {
+                localStorage.removeItem(ACTIVE_STORAGE_KEY);
+              }
+            } catch {}
+
+            setStatus(`Removed ${removed.name}`, false, 2000);
+            handleDeletedAcrossSlots(removed);
+          });
+        });
+
+        if (typeof window.bindCursorTargets === 'function') window.bindCursorTargets();
+      }
+
+      function onModelDeleted(removed) {
+        if (activeId === removed.id) {
+          loadEntry(sessionModels[0]);
+        } else {
+          renderShelf();
+        }
+      }
+
+      function swapModel(obj, entry, animations = []) {
+        if (currentObject) {
+          scene.remove(currentObject);
+          disposeObjectTree(currentObject);
+          currentObject = null;
+        }
+        if (mixer) {
+          mixer.stopAllAction();
+          mixer = null;
+        }
+
+        currentObject = obj;
+        currentObject.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = !isSoftwareGl;
+            child.receiveShadow = !isSoftwareGl;
+          }
+        });
+        scene.add(currentObject);
+        normalizeObject(currentObject);
+        userHasOrbited = false;
+        fitCameraToObject(currentObject);
+        applyWireframe();
+
+        if (animations && animations.length > 0) {
+          mixer = new THREE.AnimationMixer(currentObject);
+          animations.forEach((clip) => mixer.clipAction(clip).play());
+          animPlaying = true;
+          animBtn.disabled = false;
+          animBtn.textContent = 'Pause Anim';
+          animBtn.classList.add('active');
+        } else {
+          animBtn.disabled = true;
+          animBtn.textContent = 'No Anim';
+          animBtn.classList.remove('active');
+        }
+
+        updateStats(entry, currentObject, animations.length);
+        activeId = entry.id;
+        try {
+          localStorage.setItem(storageKey, entry.name);
+        } catch {}
+        syncAllShelves();
+        requestRender();
+      }
+
+      function loadEntry(entry) {
+        if (!entry) return;
+        if (entry.type === 'demo') {
+          setStatus('');
+          swapModel(createStudioSculpture(), entry, []);
+          return;
+        }
+        setStatus(`Loading ${entry.name}...`);
+        loader.load(
+          entry.url,
+          (gltf) => {
+            if (disposed) return;
+            setStatus(`Loaded ${entry.name}`, false, 2000);
+            swapModel(gltf.scene, entry, gltf.animations || []);
+          },
+          undefined,
+          () => {
+            if (disposed) return;
+            setStatus('Failed to read GLB/GLTF file', true, 3600);
+          }
+        );
+      }
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => /\.(glb|gltf)$/i.test(f.name));
+        if (files.length === 0) {
+          setStatus('Please drop a .glb or .gltf file', true, 3000);
+          return;
+        }
+        let lastEntry = null;
+        for (const file of files) {
+          if (file.size > 80 * 1024 * 1024) {
+            setStatus(`${file.name} exceeds 80 MB limit`, true, 3600);
+            continue;
+          }
+          const safeName = sanitizeClientName(file.name);
+          if (!safeName) {
+            setStatus(`Invalid filename: ${file.name}`, true, 3000);
+            continue;
+          }
+          setStatus(`Saving ${safeName}...`);
+          let buffer;
+          try {
+            buffer = await file.arrayBuffer();
+          } catch {
+            setStatus(`Failed to read ${file.name}`, true, 3200);
+            continue;
+          }
+
+          // Save permanently in browser IndexedDB (works offline / static too)
+          await idbPutModel({
+            name: safeName,
+            bytes: buffer.slice(0),
+            size: fmtBytes(file.size),
+            savedAt: Date.now()
+          });
+
+          // Show immediately from local blob URL
+          const blobUrl = URL.createObjectURL(new Blob([buffer], {
+            type: safeName.endsWith('.glb') ? 'model/gltf-binary' : 'model/gltf+json'
+          }));
+
+          let entry = upsertSessionModel({
+            id: `saved:${safeName}`,
+            name: safeName,
+            type: 'blob',
+            url: blobUrl,
+            size: fmtBytes(file.size),
+            removable: true,
+            savedAt: Date.now()
+          });
+
+          // Also upload permanently to server /models/ directory
+          try {
+            const saved = await apiUploadModel(safeName, buffer);
+            if (saved && saved.url) {
+              entry = upsertSessionModel({
+                id: `saved:${safeName}`,
+                name: safeName,
+                type: 'server',
+                url: saved.url,
+                size: saved.size || fmtBytes(file.size),
+                removable: true,
+                savedAt: saved.savedAt || Date.now()
+              });
+              URL.revokeObjectURL(blobUrl);
+            }
+          } catch {
+            // Kept safely in IndexedDB even if server upload isn't available
+          }
+
+          lastEntry = entry;
+        }
+        if (lastEntry && !disposed) {
+          loadEntry(lastEntry);
+          setStatus(`Saved permanently: ${lastEntry.name}`, false, 2800);
+        }
+      }
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        const sync = gl.fenceSync && gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        if (!sync) {
+          rafId = window.setTimeout(cb, 80);
+          return;
+        }
+        gl.flush();
+        const poll = () => {
+          if (disposed) {
+            gl.deleteSync(sync);
+            return;
+          }
+          const st = gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (st === gl.UNSIGNALED) {
+            rafId = window.setTimeout(poll, 5);
+          } else {
+            gl.deleteSync(sync);
+            rafId = window.setTimeout(cb, 80);
+          }
+        };
+        rafId = window.setTimeout(poll, 5);
+      }
+
+      function needsContinuousLoop() {
+        return !isSoftwareGl && (autoRotateOn || (mixer && animPlaying));
+      }
+
+      function renderFrame() {
+        if (disposed) return;
+        const delta = Math.min(clock.getDelta(), 0.05);
+        if (mixer && animPlaying) mixer.update(delta);
+
+        // Gentle idle kinetic motion for built-in demo sculpture
+        if (currentObject && !isSoftwareGl && autoRotateOn) {
+          const coreRig = currentObject.children.find((c) => c.userData.isCoreRig);
+          if (coreRig) {
+            coreRig.position.y = 1.62 + Math.sin(clock.elapsedTime * 1.6) * 0.07;
+            coreRig.children.forEach((p) => {
+              if (p.userData.spinAxis === 'z') p.rotation.z += delta * 0.65;
+              if (p.userData.spinAxis === 'y') p.rotation.y -= delta * 0.85;
+            });
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      function requestRender() {
+        if (disposed) return;
+        if (renderBusy) {
+          renderDirty = true;
+          return;
+        }
+        renderBusy = true;
+        rafId = window.requestAnimationFrame(() => {
+          if (disposed) return;
+          renderFrame();
+          const done = () => {
+            renderBusy = false;
+            if (renderDirty || needsContinuousLoop()) {
+              renderDirty = false;
+              requestRender();
+            }
+          };
+          if (isSoftwareGl) afterDraw(done);
+          else done();
+        });
+      }
+
+      controls.addEventListener('change', () => {
+        if (!needsContinuousLoop()) requestRender();
+      });
+
+      // UI Events
+      uploadBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = '';
+      });
+
+      rotateBtn.addEventListener('click', () => {
+        autoRotateOn = !autoRotateOn;
+        controls.autoRotate = autoRotateOn;
+        rotateBtn.classList.toggle('active', autoRotateOn);
+        requestRender();
+      });
+
+      wireBtn.addEventListener('click', () => {
+        wireframeOn = !wireframeOn;
+        wireBtn.classList.toggle('active', wireframeOn);
+        applyWireframe();
+        requestRender();
+      });
+
+      gridBtn.addEventListener('click', () => {
+        grid.visible = !grid.visible;
+        gridBtn.classList.toggle('active', grid.visible);
+        requestRender();
+      });
+
+      lightBtn.addEventListener('click', () => {
+        studioLightOn = !studioLightOn;
+        lightBtn.classList.toggle('active', studioLightOn);
+        viewport.classList.toggle('light-studio', studioLightOn);
+        hemiLight.intensity = studioLightOn ? 1.7 : 1.05;
+        keyLight.intensity = studioLightOn ? 2.65 : 2.05;
+        fillLight.intensity = studioLightOn ? 1.25 : 0.9;
+        rimOrange.intensity = studioLightOn ? 0.35 : 0.72;
+        rimLime.intensity = studioLightOn ? 0.35 : 0.5;
+        renderer.toneMappingExposure = studioLightOn ? 1.25 : 1.12;
+        requestRender();
+      });
+
+      animBtn.addEventListener('click', () => {
+        if (!mixer) return;
+        animPlaying = !animPlaying;
+        animBtn.classList.toggle('active', animPlaying);
+        animBtn.textContent = animPlaying ? 'Pause Anim' : 'Play Anim';
+        requestRender();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        userHasOrbited = false;
+        if (currentObject) fitCameraToObject(currentObject);
+        requestRender();
+      });
+
+      // Drag & Drop handlers
+      ['dragenter', 'dragover'].forEach((ev) => {
+        viewport.addEventListener(ev, (e) => {
+          e.preventDefault();
+          viewport.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((ev) => {
+        viewport.addEventListener(ev, (e) => {
+          e.preventDefault();
+          if (ev === 'dragleave' && viewport.contains(e.relatedTarget)) return;
+          viewport.classList.remove('dragover');
+        });
+      });
+      viewport.addEventListener('drop', (e) => {
+        handleFiles(e.dataTransfer?.files);
+      });
+
+      const ro = new ResizeObserver(() => {
+        if (disposed) return;
+        const w = Math.max(viewport.clientWidth, 1);
+        const h = Math.max(viewport.clientHeight, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        if (currentObject && !userHasOrbited) {
+          fitCameraToObject(currentObject);
+        }
+        requestRender();
+      });
+      ro.observe(viewport);
+
+      renderer.setSize(width, height, false);
+
+      const slotHandle = {
+        renderShelf,
+        onModelDeleted,
+        dispose() {
+          disposed = true;
+          window.cancelAnimationFrame(rafId);
+          window.clearTimeout(rafId);
+          ro.disconnect();
+          controls.dispose();
+          if (mixer) mixer.stopAllAction();
+          if (currentObject) disposeObjectTree(currentObject);
+          envTex.dispose();
+          renderer.dispose();
+          if (renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+        }
+      };
+
+      loadEntry(initialEntry || sessionModels[0]);
+      return slotHandle;
+    }
+
+    let mountGeneration = 0;
+
+    async function mount(root) {
+      dispose();
+      const myGen = ++mountGeneration;
+
+      root.innerHTML = `<div class="glb-slots-stack">${SLOT_CONFIGS.map((cfg, idx) => `
+        <div class="glb-slot-block">
+          <div class="glb-slot-head">
+            <span class="glb-slot-tag">${cfg.label}</span>
+            <span class="mono-label">${cfg.hint}</span>
+          </div>
+          <div data-glb-slot="${idx}"></div>
+        </div>
+      `).join('')}</div>`;
+
+      await hydrateSavedModels();
+      if (myGen !== mountGeneration || !root.isConnected) return;
+
+      const savedModels = sessionModels
+        .filter((m) => m.removable)
+        .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+
+      const usedIds = new Set();
+
+      SLOT_CONFIGS.forEach((cfg, idx) => {
+        const host = root.querySelector(`[data-glb-slot="${idx}"]`);
+        if (!host) return;
+
+        let preferredName = null;
+        try {
+          preferredName = localStorage.getItem(slotStorageKey(idx));
+          if (!preferredName && idx === 0) {
+            preferredName = localStorage.getItem(ACTIVE_STORAGE_KEY);
+          }
+        } catch {}
+
+        const byPreferred = preferredName
+          ? sessionModels.find((m) => m.name.toLowerCase() === preferredName.toLowerCase())
+          : null;
+        const byDefault = cfg.defaultModel
+          ? sessionModels.find((m) => m.name.toLowerCase() === cfg.defaultModel.toLowerCase())
+          : null;
+        const firstUnusedSaved = savedModels.find((m) => !usedIds.has(m.id));
+        const initial = byPreferred || byDefault || firstUnusedSaved || sessionModels[0];
+
+        if (initial && initial.removable) usedIds.add(initial.id);
+        activeSlots.push(mountSlot(host, idx, initial));
+      });
+
+      syncAllShelves();
+    }
+
+    function dispose() {
+      mountGeneration++;
+      activeSlots.forEach((s) => s.dispose());
+      activeSlots = [];
+    }
+
+    window.GlbViewer = { mount, dispose };
+
+    // Auto-mount if user navigated directly to #/3d-create before module finished loading
+    const existingRoot = document.getElementById('glbViewerRoot');
+    if (existingRoot && document.body.classList.contains('skill-view-active')) {
+      mount(existingRoot);
+    }
   </script>
 </body>
 </html>
