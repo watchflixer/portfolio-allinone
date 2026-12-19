@@ -3609,22 +3609,22 @@
             categoryLabel: 'Tactical Uniform • High-Poly GLB',
             year: '2026',
             role: '3D Character Artist & Dev',
-            status: 'Live GLB • 44.33 MB',
+            status: 'Live GLB • 38.17 MB',
             url: 'https://github.com/watchflixer',
             desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
             highlights: [
               'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
               'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
-              'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 44.33 MB self-contained GLB.'
+              'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 38.17 MB self-contained GLB.'
             ],
             stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
             mockup: `
               <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
                 <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 02 // UNIFORM</span><span>44.33 MB</span>
+                  <span>PROJECT 02 // UNIFORM</span><span>38.17 MB</span>
                 </div>
                 <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Crimson Tie Operative</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">meshy-model-2026-12-15...glb</div>
+                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">student.glb</div>
                 <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
                   <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
                   <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
@@ -4384,9 +4384,9 @@
       activeSlots.forEach((s) => s.onModelDeleted(removed));
     }
 
-    // Slot 01 (Hooded Shadowblade) never falls back to the demo sculpture
+    // Permanent slots never fall back to the demo sculpture
     function slotFallbackModel(slotIndex) {
-      if (slotIndex === 0) {
+      if (isPermanentSlot(slotIndex)) {
         return sessionModels.find((m) => m.type !== 'demo') || sessionModels[0];
       }
       return sessionModels[0];
@@ -4433,10 +4433,15 @@
     }
 
     const SLOT_CONFIGS = [
-      { label: '01 // Hooded Shadowblade', hint: 'Dual-blade stealth assassin • 690K tris • 14.58 MB', defaultModel: 'Hooded-Shadowblade.glb' },
-      { label: '02 // Crimson Tie Operative', hint: 'Tactical uniform character • 1.60M tris • 44.33 MB', defaultModel: 'meshy-model-2026-12-15T12-39-08-165Z.glb' },
+      { label: '01 // Hooded Shadowblade', hint: 'Dual-blade stealth assassin • 690K tris • 14.58 MB', defaultModel: 'Hooded-Shadowblade.glb', permanent: true },
+      { label: '02 // Crimson Tie Operative', hint: 'Tactical uniform character • 1.60M tris • 38.17 MB', defaultModel: 'student.glb', permanent: true },
       { label: '03 // Watchflixer Operative', hint: 'Olive tactical combat unit • 1.22M tris • 25.58 MB', defaultModel: 'watchflixer12.glb' }
     ];
+
+    // Permanent slots (01 & 02): fixed baked-in model — no demo fallback, no shelf, no anim button
+    function isPermanentSlot(slotIndex) {
+      return !!SLOT_CONFIGS[slotIndex]?.permanent;
+    }
 
     function mountSlot(root, slotIndex, initialEntry) {
       const storageKey = slotStorageKey(slotIndex);
@@ -4451,7 +4456,7 @@
               <button type="button" class="glb-btn" data-role="light" data-cursor="TOGGLE">Studio Light</button>
             </div>
             <div class="glb-toolbar-group">
-              ${slotIndex === 0 ? '' : '<button type="button" class="glb-btn" data-role="anim" disabled data-cursor="PLAY">Pause Anim</button>'}
+              ${isPermanentSlot(slotIndex) ? '' : '<button type="button" class="glb-btn" data-role="anim" disabled data-cursor="PLAY">Pause Anim</button>'}
               <button type="button" class="glb-btn" data-role="reset" data-cursor="RESET">Reset View</button>
             </div>
           </div>
@@ -4474,7 +4479,7 @@
             <div class="glb-stat"><div class="glb-stat-k">File Size</div><div class="glb-stat-v" data-role="statSize">—</div></div>
           </div>
 
-          ${slotIndex === 0 ? '' : `
+          ${isPermanentSlot(slotIndex) ? '' : `
           <div class="glb-shelf" data-role="shelf"></div>
 
           <div class="glb-tip-row">
@@ -4662,8 +4667,8 @@
       }
 
       function renderShelf() {
-        if (!shelfEl) return; // slot 01 has no shelf — its model is permanent
-        const shelfModels = slotIndex === 0
+        if (!shelfEl) return; // permanent slots have no shelf — model is baked in
+        const shelfModels = isPermanentSlot(slotIndex)
           ? sessionModels.filter((m) => m.type !== 'demo')
           : sessionModels;
         shelfEl.innerHTML = `<span class="glb-shelf-label">Saved Models (${String(shelfModels.length).padStart(2, '0')}):</span>` +
@@ -5097,8 +5102,8 @@
           : null;
         const firstUnusedSaved = savedModels.find((m) => !usedIds.has(m.id));
         let initial = byPreferred || byDefault || firstUnusedSaved || sessionModels[0];
-        // Slot 01 must never show the demo sculpture — real model only
-        if (idx === 0 && (!initial || initial.type === 'demo')) {
+        // Permanent slots must never show the demo sculpture — real model only
+        if (cfg.permanent && (!initial || initial.type === 'demo')) {
           initial = [byPreferred, byDefault, firstUnusedSaved]
             .find((m) => m && m.type !== 'demo')
             || sessionModels.find((m) => m.type !== 'demo')
