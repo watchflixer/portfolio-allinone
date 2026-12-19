@@ -4384,6 +4384,14 @@
       activeSlots.forEach((s) => s.onModelDeleted(removed));
     }
 
+    // Slot 01 (Hooded Shadowblade) never falls back to the demo sculpture
+    function slotFallbackModel(slotIndex) {
+      if (slotIndex === 0) {
+        return sessionModels.find((m) => m.type !== 'demo') || sessionModels[0];
+      }
+      return sessionModels[0];
+    }
+
     async function hydrateSavedModels() {
       ensurePresets();
       const [serverModels, idbModels] = await Promise.all([
@@ -4449,7 +4457,7 @@
           </div>
 
           <div class="glb-viewport" data-role="viewport" data-cursor="ORBIT">
-            <div class="glb-overlay-badge" data-role="badge">● spatial-sculpture (Demo)</div>
+            <div class="glb-overlay-badge" data-role="badge">● ${initialEntry ? escapeHtml(initialEntry.name) : '—'}</div>
             <div class="glb-status-banner" data-role="status"></div>
             <div class="glb-overlay-hint">DRAG: ORBIT • SCROLL: ZOOM • RIGHT-DRAG: PAN</div>
             <div class="glb-drop-overlay">
@@ -4459,7 +4467,7 @@
           </div>
 
           <div class="glb-stats-bar">
-            <div class="glb-stat"><div class="glb-stat-k">Active File</div><div class="glb-stat-v" data-role="statName">Demo Sculpture</div></div>
+            <div class="glb-stat"><div class="glb-stat-k">Active File</div><div class="glb-stat-v" data-role="statName">${initialEntry ? escapeHtml(initialEntry.name) : '—'}</div></div>
             <div class="glb-stat"><div class="glb-stat-k">Vertices</div><div class="glb-stat-v" data-role="statVerts">—</div></div>
             <div class="glb-stat"><div class="glb-stat-k">Triangles</div><div class="glb-stat-v" data-role="statTris">—</div></div>
             <div class="glb-stat"><div class="glb-stat-k">Meshes / Anims</div><div class="glb-stat-v" data-role="statMeshes">—</div></div>
@@ -4559,7 +4567,7 @@
       let studioLightOn = false;
       let autoRotateOn = false;
       let userHasOrbited = false;
-      let activeId = sessionModels[0].id;
+      let activeId = (initialEntry || sessionModels[0]).id;
       let rafId = 0;
       let renderBusy = false;
       let renderDirty = false;
@@ -4653,8 +4661,11 @@
       }
 
       function renderShelf() {
-        shelfEl.innerHTML = `<span class="glb-shelf-label">Saved Models (${String(sessionModels.length).padStart(2, '0')}):</span>` +
-          sessionModels.map((m) => {
+        const shelfModels = slotIndex === 0
+          ? sessionModels.filter((m) => m.type !== 'demo')
+          : sessionModels;
+        shelfEl.innerHTML = `<span class="glb-shelf-label">Saved Models (${String(shelfModels.length).padStart(2, '0')}):</span>` +
+          shelfModels.map((m) => {
             const safeId = escapeHtml(m.id);
             const safeName = escapeHtml(m.name);
             return `
@@ -4708,7 +4719,7 @@
 
       function onModelDeleted(removed) {
         if (activeId === removed.id) {
-          loadEntry(sessionModels[0]);
+          loadEntry(slotFallbackModel(slotIndex));
         } else {
           renderShelf();
         }
@@ -5033,7 +5044,7 @@
         }
       };
 
-      loadEntry(initialEntry || sessionModels[0]);
+      loadEntry(initialEntry || slotFallbackModel(slotIndex));
       return slotHandle;
     }
 
@@ -5081,7 +5092,14 @@
           ? sessionModels.find((m) => m.name.toLowerCase() === cfg.defaultModel.toLowerCase())
           : null;
         const firstUnusedSaved = savedModels.find((m) => !usedIds.has(m.id));
-        const initial = byPreferred || byDefault || firstUnusedSaved || sessionModels[0];
+        let initial = byPreferred || byDefault || firstUnusedSaved || sessionModels[0];
+        // Slot 01 must never show the demo sculpture — real model only
+        if (idx === 0 && (!initial || initial.type === 'demo')) {
+          initial = [byPreferred, byDefault, firstUnusedSaved]
+            .find((m) => m && m.type !== 'demo')
+            || sessionModels.find((m) => m.type !== 'demo')
+            || null;
+        }
 
         if (initial && initial.removable) usedIds.add(initial.id);
         activeSlots.push(mountSlot(host, idx, initial));
