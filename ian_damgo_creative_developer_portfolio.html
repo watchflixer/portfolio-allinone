@@ -11,12 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Local Three.js import map for the 04 // 3D Create GLB Reader -->
+  <!-- Local Three.js import map for the 04 // 3D Create GLB Reader.
+       Relative paths work on the Node server AND on static GitHub Pages. -->
   <script type="importmap">
     {
       "imports": {
-        "three": "/vendor/three/build/three.module.js",
-        "three/addons/": "/vendor/three/examples/jsm/"
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
       }
     }
   </script>
@@ -4072,11 +4073,14 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    /* Optional permanent presets: drop your .glb files in /models/ and list them here!
-       Example:
-       { id: 'my-robot', name: 'my-robot.glb', url: '/models/my-robot.glb', size: '—' }
-    */
-    const GLB_PRESETS = [];
+    /* Permanent model presets — relative URLs resolve against the page location,
+       so they load on the Node server (/models/) and on static GitHub Pages
+       (/portfolio-allinone/models/) without the /api/models endpoint. */
+    const GLB_PRESETS = [
+      { id: 'hooded-shadowblade', name: 'Hooded-Shadowblade.glb', url: 'models/Hooded-Shadowblade.glb', size: '14.58 MB' },
+      { id: 'crimson-tie-student', name: 'student.glb', url: 'models/student.glb', size: '38.17 MB' },
+      { id: 'watchflixer-soldier', name: 'soldier.glb', url: 'models/soldier.glb', size: '25.58 MB' }
+    ];
 
     const isSoftwareGl = (() => {
       try {
