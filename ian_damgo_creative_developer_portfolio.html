@@ -691,6 +691,38 @@
       background: var(--orange);
       box-shadow: 0 0 14px var(--orange);
     }
+    .mock-globe {
+      background: radial-gradient(circle at 55% 52%, rgba(88, 140, 255, 0.16), #0B0F12 70%);
+    }
+    .globe-circle {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      top: 52%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 35% 30%, rgba(130, 175, 255, 0.55), rgba(35, 70, 130, 0.4) 58%, rgba(12, 24, 46, 0.75));
+      border: 1px solid rgba(130, 175, 255, 0.55);
+    }
+    .globe-orbit {
+      position: absolute;
+      width: 196px;
+      height: 74px;
+      border: 1px dashed rgba(210, 255, 63, 0.5);
+      border-radius: 50%;
+      top: 52%;
+      left: 55%;
+      transform: translate(-50%, -50%) rotate(-16deg);
+    }
+    .globe-sat {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D2FF3F;
+      box-shadow: 0 0 10px #D2FF3F;
+    }
     .mock-civic {
       background: linear-gradient(135deg, #10161B 0%, #0C0C0E 100%);
     }
@@ -1720,10 +1752,7 @@
         height: clamp(360px, 56vh, 480px);
       }
       .glb-viewport .glb-overlay-badge {
-        top: auto;
-        bottom: 54px;
-        left: auto;
-        right: 14px;
+        display: none;
       }
     }
     .glb-viewport.light-studio {
@@ -2467,10 +2496,8 @@
             <h2 class="section-title">Featured <em>index</em></h2>
           </div>
           <div class="filter-row" id="filterRow">
-            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (06)</button>
+            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (04)</button>
             <button class="filter-btn" data-filter="app" data-cursor="FILTER">Web &amp; Desktop</button>
-            <button class="filter-btn" data-filter="ocr" data-cursor="FILTER">OCR Tools</button>
-            <button class="filter-btn" data-filter="boost" data-cursor="FILTER">Social Boost</button>
             <button class="filter-btn" data-filter="3d" data-cursor="FILTER">3D Design</button>
           </div>
         </div>
@@ -2736,105 +2763,9 @@
     ========================================= */
     const PROJECTS = [
       {
-        id: 'hazardsync',
-        num: '01',
-        title: 'HazardSync',
-        category: 'app',
-        categoryLabel: 'Real-Time Hazard & Geospatial Web App',
-        year: '2025–2026',
-        role: 'Solo Full-Stack Dev',
-        status: 'Live Deployment',
-        url: 'https://hazardsync.pages.dev',
-        desc: 'All-in-one real-time hazard-mapping web platform built for Rizal, Philippines — unifying live weather telemetry, traffic layers, flood-prone zones, and emergency help centers.',
-        highlights: [
-          'Live geospatial overlays for flood-prone areas and emergency response centers.',
-          'Real-time weather feeds integrated via Open-Meteo REST APIs.',
-          'Fast darkroom UI optimized for emergency readability on mobile.',
-          'Deployed globally via Cloudflare Pages & Supabase.'
-        ],
-        stack: ['Leaflet', 'Mapbox', 'Open-Meteo', 'Supabase', 'Cloudflare Pages'],
-        mockup: `
-          <div class="ui-mockup mock-radar">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime); position:relative; z-index:2;">
-              <span>HAZARDSYNC // LIVE</span><span>RIZAL, PH</span>
-            </div>
-            <div class="radar-circle"></div>
-            <div class="radar-circle r2"></div>
-            <div class="mock-pin" style="top:44%; left:54%;"></div>
-            <div class="mock-pin" style="top:60%; left:68%; background:var(--lime); box-shadow:0 0 12px var(--lime);"></div>
-            <div style="position:relative; z-index:2; font-family:var(--font-mono); font-size:9px; color:#D2CFC7; display:flex; justify-content:space-between;">
-              <span>RAIN: MODERATE</span><span>ALERT: LEVEL 1</span>
-            </div>
-          </div>`
-      },
-      {
-        id: 'barangay-sanjose',
-        num: '02',
-        title: 'Barangay San Jose Map',
-        category: 'app',
-        categoryLabel: 'Local Civic Web Mapping Platform',
-        year: '2025',
-        role: 'Solo Web Dev',
-        status: 'Live on GitHub Pages',
-        url: 'https://watchflixer.github.io/Barangay-sanjose',
-        desc: 'Interactive local civic web mapping platform for Barangay San Jose, Rodriguez (Montalban), Rizal — automated through GitHub Actions and Cloudflare Pages.',
-        highlights: [
-          'Local landmark & civic facility pins tailored for residents.',
-          'Automated CI/CD deployment pipeline via GitHub Actions.',
-          'Lightweight bundle designed for fast mobile loading.'
-        ],
-        stack: ['HTML/CSS/JS', 'Leaflet', 'GitHub Actions', 'Cloudflare Pages'],
-        mockup: `
-          <div class="ui-mockup mock-civic">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:#9B9890;">
-              <span>BRGY. SAN JOSE</span><span style="color:var(--lime);">● MAPPED</span>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(210,255,63,0.06);">
-                <div style="font-family:var(--font-mono); font-size:8px; color:var(--lime);">ZONES</div>
-                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">14</div>
-              </div>
-              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(255,77,41,0.08);">
-                <div style="font-family:var(--font-mono); font-size:8px; color:var(--orange);">EVAC</div>
-                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">06</div>
-              </div>
-            </div>
-            <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">14.7324° N • MONTALBAN</div>
-          </div>`
-      },
-      {
-        id: 'flixer',
-        num: '03',
-        title: 'Flixer & Desktop Lab',
-        category: 'app',
-        categoryLabel: 'Streaming Web App & Desktop Utilities',
-        year: '2025–2026',
-        role: 'Full-Stack & Desktop Dev',
-        status: 'Live API & Lab',
-        url: 'https://github.com/watchflixer',
-        desc: 'Darkroom media streaming web app combining TMDB, OMDb, and Watchmode APIs alongside cross-platform Electron/Tauri desktop utility concepts.',
-        highlights: [
-          'Aggregates movie and series metadata from TMDB, OMDb & Watchmode.',
-          'Dedicated API backend deployed on Render.',
-          'Offline-first Electron/Tauri desktop tray utilities & MotoSync GPS module.'
-        ],
-        stack: ['JavaScript', 'TMDB API', 'Electron', 'Tauri', 'Render'],
-        mockup: `
-          <div class="ui-mockup mock-stream">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange);">
-              <span>FLIXER // DESKTOP LAB</span><span>HD</span>
-            </div>
-            <div class="mock-poster-row">
-              <div class="mock-poster" style="background:linear-gradient(160deg,#FF4D29,#141418);"></div>
-              <div class="mock-poster" style="background:linear-gradient(160deg,#D2FF3F,#141418);"></div>
-              <div class="mock-poster" style="background:linear-gradient(160deg,#F4F1EA,#141418);"></div>
-            </div>
-            <div style="font-family:var(--font-mono); font-size:9px; color:#9B9890;">API: TMDB + ELECTRON READY</div>
-          </div>`
-      },
-      {
         id: 'snaptext-ocr',
-        num: '04',
+        hidden: true,
+        num: '01',
         title: 'SnapText OCR',
         category: 'ocr',
         categoryLabel: 'Image-to-Text Extractor & Scanner',
@@ -2865,7 +2796,8 @@
       },
       {
         id: 'boostpulse-smm',
-        num: '05',
+        hidden: true,
+        num: '02',
         title: 'BoostPulse SMM',
         category: 'boost',
         categoryLabel: 'All-Platform Likes & Followers Boost',
@@ -2899,7 +2831,8 @@
       },
       {
         id: '3d-spatial-lab',
-        num: '06',
+        hidden: true,
+        num: '03',
         title: '3D Spatial Lab',
         category: '3d',
         categoryLabel: '3D Design, Icons & Creative Direction',
@@ -2928,6 +2861,126 @@
               <div class="cube-face f6">Y</div>
             </div>
             <div style="position:absolute; bottom:12px; left:14px; font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">ROTATING SPATIAL STUDY</div>
+          </div>`
+      },
+      {
+        id: 'hooded-shadowblade',
+        num: '01',
+        title: 'Hooded Shadowblade',
+        category: '3d',
+        categoryLabel: 'Stealth Character • Dual-Blade GLB',
+        year: '2026',
+        role: '3D Character Artist',
+        status: 'Live GLB • 14.58 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'A hooded stealth assassin sculpted with layered armor straps, draped cloth folds, and twin curved blades—balanced so crisp metallic edges and dark fabrics stay legible under dramatic darkroom lighting.',
+        highlights: [
+          'Problem: Dark hooded fabrics and curved steel blades easily lose edge separation on dark portfolio backdrops.',
+          'Solution: Calibrated ACES Filmic tone mapping with soft front fill and warm/lime rim separation so silhouette and straps stay razor-sharp.',
+          'Specs: 394,715 vertices • 690,949 triangles • 1 mesh • 14.58 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'Three.js', 'PBR Materials', 'Darkroom Lighting'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 01 // STEALTH</span><span>14.58 MB</span>
+            </div>
+            <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Hooded Shadowblade</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">Hooded-Shadowblade.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">394,715</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">690,949</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'student',
+        num: '02',
+        title: 'Student',
+        category: '3d',
+        categoryLabel: 'Tactical Uniform • High-Poly GLB',
+        year: '2026',
+        role: '3D Character Artist & Dev',
+        status: 'Live GLB • 38.17 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
+        highlights: [
+          'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
+          'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
+          'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 38.17 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 02 // UNIFORM</span><span>38.17 MB</span>
+            </div>
+                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Student</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">student.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'soldier',
+        num: '03',
+        title: 'Soldier',
+        category: '3d',
+        categoryLabel: 'Combat Unit • Tactical GLB',
+        year: '2026',
+        role: '3D Character Artist',
+        status: 'Live GLB • 25.58 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'A grounded olive tactical combat operative featuring utility pouches, knee guards, thigh holster, and laced combat boots—lit to preserve muted fabric variation and sharp structural gear seams.',
+        highlights: [
+          'Problem: Muted olive palettes and tactical matte surfaces often flatten out and blend into dark backgrounds under generic studio lights.',
+          'Solution: Tuned directional key lighting with neutral fill and disciplined camera framing so every buckle, strap, and boot contour reads clearly at full height.',
+          'Specs: 686,176 vertices • 1,222,330 triangles • 1 mesh • 25.58 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'Tactical Asset', 'Studio Lighting', 'Orbit Controls'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 03 // COMBAT</span><span>25.58 MB</span>
+            </div>
+            <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Soldier</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">soldier.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">686,176</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,222,330</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'terra-observatory',
+        num: '04',
+        title: 'Terra Observatory',
+        category: 'app',
+        categoryLabel: '3D Geospatial Globe & Orbital Tracker',
+        year: '2026',
+        role: 'Solo Full-Stack Dev',
+        status: 'Live Deployment',
+        url: 'https://tera-observatory.pages.dev/',
+        desc: 'Interactive Leaflet-powered 3D globe ("Sol III") for exploring Earth systems and orbital space — orbit the planet, zoom from altitude, and click locations, satellites, and asteroids for live readouts.',
+        highlights: [
+          'Drag-to-orbit 3D globe with scroll-to-zoom altitude controls and live Alt/z readouts.',
+          'Clickable layers for locations, satellites, and asteroids across Earth and orbital space.',
+          'Leaflet-based geospatial rendering tuned for a fast darkroom interface.',
+          'Deployed globally via Cloudflare Pages.'
+        ],
+        stack: ['Leaflet', 'JavaScript', 'Geospatial', 'Cloudflare Pages'],
+        mockup: `
+          <div class="ui-mockup mock-globe">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime);">
+              <span>TERRA OBSERVATORY // SOL III</span><span>ALT 19,926 KM</span>
+            </div>
+            <div class="globe-orbit"></div>
+            <div class="globe-circle"></div>
+            <div class="globe-sat" style="top:34%; left:74%;"></div>
+            <div class="mock-pin" style="top:56%; left:52%; background:#588CFF; box-shadow:0 0 14px #588CFF;"></div>
+            <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">LEAFLET 3D • SATELLITES • ASTEROIDS</div>
           </div>`
       }
     ];
@@ -3033,7 +3086,7 @@
     let previewX = mouseX, previewY = mouseY;
 
     function renderProjects(filter = 'all') {
-      const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      const list = (filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter)).filter(p => !p.hidden);
       projectsList.innerHTML = list.map(p => `
         <article class="project-row" data-id="${p.id}" data-cursor="VIEW">
           <div class="project-index">${p.num}</div>
@@ -3246,9 +3299,7 @@
           { value: '97 Avg', label: 'Grade 12 ICT • Rank 2' }
         ],
         projects: [
-          PROJECTS.find(p => p.id === 'hazardsync'),
-          PROJECTS.find(p => p.id === 'barangay-sanjose'),
-          PROJECTS.find(p => p.id === 'flixer')
+          PROJECTS.find(p => p.id === 'terra-observatory')
         ],
         services: [
           { num: '01', title: 'Full-Stack Web Apps', desc: 'Responsive darkroom interfaces, live dashboards, REST API integrations, and Supabase-powered web apps deployed on Cloudflare Pages and Vercel.' },
@@ -3562,96 +3613,9 @@
           { value: 'GLB / WebGL', label: 'Interactive Browser Pipeline' }
         ],
         projects: [
-          {
-            id: 'hooded-shadowblade',
-            num: '01',
-            title: 'Hooded Shadowblade',
-            category: '3d',
-            categoryLabel: 'Stealth Character • Dual-Blade GLB',
-            year: '2026',
-            role: '3D Character Artist',
-            status: 'Live GLB • 14.58 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'A hooded stealth assassin sculpted with layered armor straps, draped cloth folds, and twin curved blades—balanced so crisp metallic edges and dark fabrics stay legible under dramatic darkroom lighting.',
-            highlights: [
-              'Problem: Dark hooded fabrics and curved steel blades easily lose edge separation on dark portfolio backdrops.',
-              'Solution: Calibrated ACES Filmic tone mapping with soft front fill and warm/lime rim separation so silhouette and straps stay razor-sharp.',
-              'Specs: 394,715 vertices • 690,949 triangles • 1 mesh • 14.58 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'Three.js', 'PBR Materials', 'Darkroom Lighting'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 01 // STEALTH</span><span>14.58 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Hooded Shadowblade</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">Hooded-Shadowblade.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">394,715</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">690,949</strong></div>
-                </div>
-              </div>`
-          },
-          {
-            id: 'crimson-tie-operative',
-            num: '02',
-            title: 'Crimson Tie Operative',
-            category: '3d',
-            categoryLabel: 'Tactical Uniform • High-Poly GLB',
-            year: '2026',
-            role: '3D Character Artist & Dev',
-            status: 'Live GLB • 38.17 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
-            highlights: [
-              'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
-              'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
-              'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 38.17 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 02 // UNIFORM</span><span>38.17 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Crimson Tie Operative</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">student.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
-                </div>
-              </div>`
-          },
-          {
-            id: 'soldier',
-            num: '03',
-            title: 'Soldier',
-            category: '3d',
-            categoryLabel: 'Combat Unit • Tactical GLB',
-            year: '2026',
-            role: '3D Character Artist',
-            status: 'Live GLB • 25.58 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'A grounded olive tactical combat operative featuring utility pouches, knee guards, thigh holster, and laced combat boots—lit to preserve muted fabric variation and sharp structural gear seams.',
-            highlights: [
-              'Problem: Muted olive palettes and tactical matte surfaces often flatten out and blend into dark backgrounds under generic studio lights.',
-              'Solution: Tuned directional key lighting with neutral fill and disciplined camera framing so every buckle, strap, and boot contour reads clearly at full height.',
-              'Specs: 686,176 vertices • 1,222,330 triangles • 1 mesh • 25.58 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'Tactical Asset', 'Studio Lighting', 'Orbit Controls'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 03 // COMBAT</span><span>25.58 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Soldier</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">soldier.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">686,176</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,222,330</strong></div>
-                </div>
-              </div>`
-          }
+          PROJECTS.find(p => p.id === 'hooded-shadowblade'),
+          PROJECTS.find(p => p.id === 'student'),
+          PROJECTS.find(p => p.id === 'soldier')
         ],
         problems: [
           {
@@ -4428,7 +4392,7 @@
 
     const SLOT_CONFIGS = [
       { label: '01 // Hooded Shadowblade', hint: 'Dual-blade stealth assassin • 690K tris • 14.58 MB', defaultModel: 'Hooded-Shadowblade.glb', permanent: true },
-      { label: '02 // Crimson Tie Operative', hint: 'Tactical uniform character • 1.60M tris • 38.17 MB', defaultModel: 'student.glb', permanent: true },
+      { label: '02 // Student', hint: 'Tactical uniform character • 1.60M tris • 38.17 MB', defaultModel: 'student.glb', permanent: true },
       { label: '03 // Soldier', hint: 'Olive tactical combat unit • 1.22M tris • 25.58 MB', defaultModel: 'soldier.glb', permanent: true }
     ];
 
