@@ -2496,7 +2496,7 @@
             <h2 class="section-title">Featured <em>index</em></h2>
           </div>
           <div class="filter-row" id="filterRow">
-            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (07)</button>
+            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (04)</button>
             <button class="filter-btn" data-filter="app" data-cursor="FILTER">Web &amp; Desktop</button>
             <button class="filter-btn" data-filter="ocr" data-cursor="FILTER">OCR Tools</button>
             <button class="filter-btn" data-filter="boost" data-cursor="FILTER">Social Boost</button>
@@ -2765,105 +2765,8 @@
     ========================================= */
     const PROJECTS = [
       {
-        id: 'hazardsync',
-        num: '01',
-        title: 'HazardSync',
-        category: 'app',
-        categoryLabel: 'Real-Time Hazard & Geospatial Web App',
-        year: '2025–2026',
-        role: 'Solo Full-Stack Dev',
-        status: 'Live Deployment',
-        url: 'https://hazardsync.pages.dev',
-        desc: 'All-in-one real-time hazard-mapping web platform built for Rizal, Philippines — unifying live weather telemetry, traffic layers, flood-prone zones, and emergency help centers.',
-        highlights: [
-          'Live geospatial overlays for flood-prone areas and emergency response centers.',
-          'Real-time weather feeds integrated via Open-Meteo REST APIs.',
-          'Fast darkroom UI optimized for emergency readability on mobile.',
-          'Deployed globally via Cloudflare Pages & Supabase.'
-        ],
-        stack: ['Leaflet', 'Mapbox', 'Open-Meteo', 'Supabase', 'Cloudflare Pages'],
-        mockup: `
-          <div class="ui-mockup mock-radar">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime); position:relative; z-index:2;">
-              <span>HAZARDSYNC // LIVE</span><span>RIZAL, PH</span>
-            </div>
-            <div class="radar-circle"></div>
-            <div class="radar-circle r2"></div>
-            <div class="mock-pin" style="top:44%; left:54%;"></div>
-            <div class="mock-pin" style="top:60%; left:68%; background:var(--lime); box-shadow:0 0 12px var(--lime);"></div>
-            <div style="position:relative; z-index:2; font-family:var(--font-mono); font-size:9px; color:#D2CFC7; display:flex; justify-content:space-between;">
-              <span>RAIN: MODERATE</span><span>ALERT: LEVEL 1</span>
-            </div>
-          </div>`
-      },
-      {
-        id: 'barangay-sanjose',
-        num: '02',
-        title: 'Barangay San Jose Map',
-        category: 'app',
-        categoryLabel: 'Local Civic Web Mapping Platform',
-        year: '2025',
-        role: 'Solo Web Dev',
-        status: 'Live on GitHub Pages',
-        url: 'https://watchflixer.github.io/Barangay-sanjose',
-        desc: 'Interactive local civic web mapping platform for Barangay San Jose, Rodriguez (Montalban), Rizal — automated through GitHub Actions and Cloudflare Pages.',
-        highlights: [
-          'Local landmark & civic facility pins tailored for residents.',
-          'Automated CI/CD deployment pipeline via GitHub Actions.',
-          'Lightweight bundle designed for fast mobile loading.'
-        ],
-        stack: ['HTML/CSS/JS', 'Leaflet', 'GitHub Actions', 'Cloudflare Pages'],
-        mockup: `
-          <div class="ui-mockup mock-civic">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:#9B9890;">
-              <span>BRGY. SAN JOSE</span><span style="color:var(--lime);">● MAPPED</span>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(210,255,63,0.06);">
-                <div style="font-family:var(--font-mono); font-size:8px; color:var(--lime);">ZONES</div>
-                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">14</div>
-              </div>
-              <div style="border:1px solid rgba(244,241,234,0.14); border-radius:8px; padding:10px; background:rgba(255,77,41,0.08);">
-                <div style="font-family:var(--font-mono); font-size:8px; color:var(--orange);">EVAC</div>
-                <div style="font-family:var(--font-display); font-size:20px; font-weight:800;">06</div>
-              </div>
-            </div>
-            <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">14.7324° N • MONTALBAN</div>
-          </div>`
-      },
-      {
-        id: 'flixer',
-        num: '03',
-        title: 'Flixer & Desktop Lab',
-        category: 'app',
-        categoryLabel: 'Streaming Web App & Desktop Utilities',
-        year: '2025–2026',
-        role: 'Full-Stack & Desktop Dev',
-        status: 'Live API & Lab',
-        url: 'https://github.com/watchflixer',
-        desc: 'Darkroom media streaming web app combining TMDB, OMDb, and Watchmode APIs alongside cross-platform Electron/Tauri desktop utility concepts.',
-        highlights: [
-          'Aggregates movie and series metadata from TMDB, OMDb & Watchmode.',
-          'Dedicated API backend deployed on Render.',
-          'Offline-first Electron/Tauri desktop tray utilities & MotoSync GPS module.'
-        ],
-        stack: ['JavaScript', 'TMDB API', 'Electron', 'Tauri', 'Render'],
-        mockup: `
-          <div class="ui-mockup mock-stream">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange);">
-              <span>FLIXER // DESKTOP LAB</span><span>HD</span>
-            </div>
-            <div class="mock-poster-row">
-              <div class="mock-poster" style="background:linear-gradient(160deg,#FF4D29,#141418);"></div>
-              <div class="mock-poster" style="background:linear-gradient(160deg,#D2FF3F,#141418);"></div>
-              <div class="mock-poster" style="background:linear-gradient(160deg,#F4F1EA,#141418);"></div>
-            </div>
-            <div style="font-family:var(--font-mono); font-size:9px; color:#9B9890;">API: TMDB + ELECTRON READY</div>
-          </div>`
-      },
-      {
         id: 'snaptext-ocr',
-        num: '04',
+        num: '01',
         title: 'SnapText OCR',
         category: 'ocr',
         categoryLabel: 'Image-to-Text Extractor & Scanner',
@@ -2894,7 +2797,7 @@
       },
       {
         id: 'boostpulse-smm',
-        num: '05',
+        num: '02',
         title: 'BoostPulse SMM',
         category: 'boost',
         categoryLabel: 'All-Platform Likes & Followers Boost',
@@ -2928,7 +2831,7 @@
       },
       {
         id: '3d-spatial-lab',
-        num: '06',
+        num: '03',
         title: '3D Spatial Lab',
         category: '3d',
         categoryLabel: '3D Design, Icons & Creative Direction',
@@ -2961,7 +2864,7 @@
       },
       {
         id: 'terra-observatory',
-        num: '07',
+        num: '04',
         title: 'Terra Observatory',
         category: 'app',
         categoryLabel: '3D Geospatial Globe & Orbital Tracker',
