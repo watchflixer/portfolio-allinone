@@ -691,6 +691,38 @@
       background: var(--orange);
       box-shadow: 0 0 14px var(--orange);
     }
+    .mock-globe {
+      background: radial-gradient(circle at 55% 52%, rgba(88, 140, 255, 0.16), #0B0F12 70%);
+    }
+    .globe-circle {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      top: 52%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 35% 30%, rgba(130, 175, 255, 0.55), rgba(35, 70, 130, 0.4) 58%, rgba(12, 24, 46, 0.75));
+      border: 1px solid rgba(130, 175, 255, 0.55);
+    }
+    .globe-orbit {
+      position: absolute;
+      width: 196px;
+      height: 74px;
+      border: 1px dashed rgba(210, 255, 63, 0.5);
+      border-radius: 50%;
+      top: 52%;
+      left: 55%;
+      transform: translate(-50%, -50%) rotate(-16deg);
+    }
+    .globe-sat {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D2FF3F;
+      box-shadow: 0 0 10px #D2FF3F;
+    }
     .mock-civic {
       background: linear-gradient(135deg, #10161B 0%, #0C0C0E 100%);
     }
@@ -2464,7 +2496,7 @@
             <h2 class="section-title">Featured <em>index</em></h2>
           </div>
           <div class="filter-row" id="filterRow">
-            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (06)</button>
+            <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (07)</button>
             <button class="filter-btn" data-filter="app" data-cursor="FILTER">Web &amp; Desktop</button>
             <button class="filter-btn" data-filter="ocr" data-cursor="FILTER">OCR Tools</button>
             <button class="filter-btn" data-filter="boost" data-cursor="FILTER">Social Boost</button>
@@ -2926,6 +2958,36 @@
             </div>
             <div style="position:absolute; bottom:12px; left:14px; font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">ROTATING SPATIAL STUDY</div>
           </div>`
+      },
+      {
+        id: 'terra-observatory',
+        num: '07',
+        title: 'Terra Observatory',
+        category: 'app',
+        categoryLabel: '3D Geospatial Globe & Orbital Tracker',
+        year: '2026',
+        role: 'Solo Full-Stack Dev',
+        status: 'Live Deployment',
+        url: 'https://tera-observatory.pages.dev/',
+        desc: 'Interactive Leaflet-powered 3D globe ("Sol III") for exploring Earth systems and orbital space — orbit the planet, zoom from altitude, and click locations, satellites, and asteroids for live readouts.',
+        highlights: [
+          'Drag-to-orbit 3D globe with scroll-to-zoom altitude controls and live Alt/z readouts.',
+          'Clickable layers for locations, satellites, and asteroids across Earth and orbital space.',
+          'Leaflet-based geospatial rendering tuned for a fast darkroom interface.',
+          'Deployed globally via Cloudflare Pages.'
+        ],
+        stack: ['Leaflet', 'JavaScript', 'Geospatial', 'Cloudflare Pages'],
+        mockup: `
+          <div class="ui-mockup mock-globe">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--lime);">
+              <span>TERRA OBSERVATORY // SOL III</span><span>ALT 19,926 KM</span>
+            </div>
+            <div class="globe-orbit"></div>
+            <div class="globe-circle"></div>
+            <div class="globe-sat" style="top:34%; left:74%;"></div>
+            <div class="mock-pin" style="top:56%; left:52%; background:#588CFF; box-shadow:0 0 14px #588CFF;"></div>
+            <div style="font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">LEAFLET 3D • SATELLITES • ASTEROIDS</div>
+          </div>`
       }
     ];
 
@@ -3245,7 +3307,8 @@
         projects: [
           PROJECTS.find(p => p.id === 'hazardsync'),
           PROJECTS.find(p => p.id === 'barangay-sanjose'),
-          PROJECTS.find(p => p.id === 'flixer')
+          PROJECTS.find(p => p.id === 'flixer'),
+          PROJECTS.find(p => p.id === 'terra-observatory')
         ],
         services: [
           { num: '01', title: 'Full-Stack Web Apps', desc: 'Responsive darkroom interfaces, live dashboards, REST API integrations, and Supabase-powered web apps deployed on Cloudflare Pages and Vercel.' },
