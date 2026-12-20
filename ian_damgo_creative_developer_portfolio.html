@@ -1713,7 +1713,9 @@
       touch-action: none;
     }
     @media (max-width: 720px) {
-      .glb-toolbar {
+      .glb-toolbar [data-role="wire"],
+      .glb-toolbar [data-role="grid"],
+      .glb-toolbar [data-role="light"] {
         display: none;
       }
       .glb-viewport {
