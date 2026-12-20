@@ -2498,8 +2498,6 @@
           <div class="filter-row" id="filterRow">
             <button class="filter-btn active" data-filter="all" data-cursor="ALL">All (04)</button>
             <button class="filter-btn" data-filter="app" data-cursor="FILTER">Web &amp; Desktop</button>
-            <button class="filter-btn" data-filter="ocr" data-cursor="FILTER">OCR Tools</button>
-            <button class="filter-btn" data-filter="boost" data-cursor="FILTER">Social Boost</button>
             <button class="filter-btn" data-filter="3d" data-cursor="FILTER">3D Design</button>
           </div>
         </div>
@@ -2766,6 +2764,7 @@
     const PROJECTS = [
       {
         id: 'snaptext-ocr',
+        hidden: true,
         num: '01',
         title: 'SnapText OCR',
         category: 'ocr',
@@ -2797,6 +2796,7 @@
       },
       {
         id: 'boostpulse-smm',
+        hidden: true,
         num: '02',
         title: 'BoostPulse SMM',
         category: 'boost',
@@ -2831,6 +2831,7 @@
       },
       {
         id: '3d-spatial-lab',
+        hidden: true,
         num: '03',
         title: '3D Spatial Lab',
         category: '3d',
@@ -2860,6 +2861,96 @@
               <div class="cube-face f6">Y</div>
             </div>
             <div style="position:absolute; bottom:12px; left:14px; font-family:var(--font-mono); font-size:9px; color:var(--ink-muted);">ROTATING SPATIAL STUDY</div>
+          </div>`
+      },
+      {
+        id: 'hooded-shadowblade',
+        num: '01',
+        title: 'Hooded Shadowblade',
+        category: '3d',
+        categoryLabel: 'Stealth Character • Dual-Blade GLB',
+        year: '2026',
+        role: '3D Character Artist',
+        status: 'Live GLB • 14.58 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'A hooded stealth assassin sculpted with layered armor straps, draped cloth folds, and twin curved blades—balanced so crisp metallic edges and dark fabrics stay legible under dramatic darkroom lighting.',
+        highlights: [
+          'Problem: Dark hooded fabrics and curved steel blades easily lose edge separation on dark portfolio backdrops.',
+          'Solution: Calibrated ACES Filmic tone mapping with soft front fill and warm/lime rim separation so silhouette and straps stay razor-sharp.',
+          'Specs: 394,715 vertices • 690,949 triangles • 1 mesh • 14.58 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'Three.js', 'PBR Materials', 'Darkroom Lighting'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 01 // STEALTH</span><span>14.58 MB</span>
+            </div>
+            <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Hooded Shadowblade</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">Hooded-Shadowblade.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">394,715</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">690,949</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'crimson-tie-operative',
+        num: '02',
+        title: 'Crimson Tie Operative',
+        category: '3d',
+        categoryLabel: 'Tactical Uniform • High-Poly GLB',
+        year: '2026',
+        role: '3D Character Artist & Dev',
+        status: 'Live GLB • 38.17 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
+        highlights: [
+          'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
+          'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
+          'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 38.17 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 02 // UNIFORM</span><span>38.17 MB</span>
+            </div>
+            <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Crimson Tie Operative</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">student.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
+            </div>
+          </div>`
+      },
+      {
+        id: 'soldier',
+        num: '03',
+        title: 'Soldier',
+        category: '3d',
+        categoryLabel: 'Combat Unit • Tactical GLB',
+        year: '2026',
+        role: '3D Character Artist',
+        status: 'Live GLB • 25.58 MB',
+        url: 'https://github.com/watchflixer',
+        desc: 'A grounded olive tactical combat operative featuring utility pouches, knee guards, thigh holster, and laced combat boots—lit to preserve muted fabric variation and sharp structural gear seams.',
+        highlights: [
+          'Problem: Muted olive palettes and tactical matte surfaces often flatten out and blend into dark backgrounds under generic studio lights.',
+          'Solution: Tuned directional key lighting with neutral fill and disciplined camera framing so every buckle, strap, and boot contour reads clearly at full height.',
+          'Specs: 686,176 vertices • 1,222,330 triangles • 1 mesh • 25.58 MB self-contained GLB.'
+        ],
+        stack: ['GLB', 'Tactical Asset', 'Studio Lighting', 'Orbit Controls'],
+        mockup: `
+          <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
+              <span>PROJECT 03 // COMBAT</span><span>25.58 MB</span>
+            </div>
+            <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Soldier</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">soldier.glb</div>
+            <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
+              <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">686,176</strong></div>
+              <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,222,330</strong></div>
+            </div>
           </div>`
       },
       {
@@ -2995,7 +3086,7 @@
     let previewX = mouseX, previewY = mouseY;
 
     function renderProjects(filter = 'all') {
-      const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+      const list = (filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter)).filter(p => !p.hidden);
       projectsList.innerHTML = list.map(p => `
         <article class="project-row" data-id="${p.id}" data-cursor="VIEW">
           <div class="project-index">${p.num}</div>
@@ -3522,96 +3613,9 @@
           { value: 'GLB / WebGL', label: 'Interactive Browser Pipeline' }
         ],
         projects: [
-          {
-            id: 'hooded-shadowblade',
-            num: '01',
-            title: 'Hooded Shadowblade',
-            category: '3d',
-            categoryLabel: 'Stealth Character • Dual-Blade GLB',
-            year: '2026',
-            role: '3D Character Artist',
-            status: 'Live GLB • 14.58 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'A hooded stealth assassin sculpted with layered armor straps, draped cloth folds, and twin curved blades—balanced so crisp metallic edges and dark fabrics stay legible under dramatic darkroom lighting.',
-            highlights: [
-              'Problem: Dark hooded fabrics and curved steel blades easily lose edge separation on dark portfolio backdrops.',
-              'Solution: Calibrated ACES Filmic tone mapping with soft front fill and warm/lime rim separation so silhouette and straps stay razor-sharp.',
-              'Specs: 394,715 vertices • 690,949 triangles • 1 mesh • 14.58 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'Three.js', 'PBR Materials', 'Darkroom Lighting'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 01 // STEALTH</span><span>14.58 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Hooded Shadowblade</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">Hooded-Shadowblade.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">394,715</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">690,949</strong></div>
-                </div>
-              </div>`
-          },
-          {
-            id: 'crimson-tie-operative',
-            num: '02',
-            title: 'Crimson Tie Operative',
-            category: '3d',
-            categoryLabel: 'Tactical Uniform • High-Poly GLB',
-            year: '2026',
-            role: '3D Character Artist & Dev',
-            status: 'Live GLB • 38.17 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'High-density stylized tactical character pairing a crisp pleated uniform, crimson tie, and sidearm holster—delivered through an optimized streaming GLB viewer that preserves fine facial and fabric detail.',
-            highlights: [
-              'Problem: Heavy 1.6M+ triangle / 44 MB character models frequently stutter browsers, clip out of view, or hit rigid upload limits.',
-              'Solution: Built an 80 MB-ready upload pipeline with permanent caching, on-demand WebGL rendering (zero idle GPU burn), and straight-on full-body framing.',
-              'Specs: 921,569 vertices • 1,603,146 triangles • 1 mesh • 38.17 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'High-Poly Mesh', 'On-Demand Render', 'WebGL'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 02 // UNIFORM</span><span>38.17 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Crimson Tie Operative</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">student.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">921,569</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,603,146</strong></div>
-                </div>
-              </div>`
-          },
-          {
-            id: 'soldier',
-            num: '03',
-            title: 'Soldier',
-            category: '3d',
-            categoryLabel: 'Combat Unit • Tactical GLB',
-            year: '2026',
-            role: '3D Character Artist',
-            status: 'Live GLB • 25.58 MB',
-            url: 'https://github.com/watchflixer',
-            desc: 'A grounded olive tactical combat operative featuring utility pouches, knee guards, thigh holster, and laced combat boots—lit to preserve muted fabric variation and sharp structural gear seams.',
-            highlights: [
-              'Problem: Muted olive palettes and tactical matte surfaces often flatten out and blend into dark backgrounds under generic studio lights.',
-              'Solution: Tuned directional key lighting with neutral fill and disciplined camera framing so every buckle, strap, and boot contour reads clearly at full height.',
-              'Specs: 686,176 vertices • 1,222,330 triangles • 1 mesh • 25.58 MB self-contained GLB.'
-            ],
-            stack: ['GLB', 'Tactical Asset', 'Studio Lighting', 'Orbit Controls'],
-            mockup: `
-              <div class="ui-mockup mock-3d" style="flex-direction:column; gap:10px; padding:18px; justify-content:center; align-items:flex-start;">
-                <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; color:var(--orange); letter-spacing:0.1em;">
-                  <span>PROJECT 03 // COMBAT</span><span>25.58 MB</span>
-                </div>
-                <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); line-height:1.1;">Soldier</div>
-                <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--ink-muted);">soldier.glb</div>
-                <div style="width:100%; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:9px;">
-                  <div><span style="color:var(--ink-muted); display:block;">VERTICES</span><strong style="color:var(--ink);">686,176</strong></div>
-                  <div><span style="color:var(--ink-muted); display:block;">TRIANGLES</span><strong style="color:var(--lime);">1,222,330</strong></div>
-                </div>
-              </div>`
-          }
+          PROJECTS.find(p => p.id === 'hooded-shadowblade'),
+          PROJECTS.find(p => p.id === 'crimson-tie-operative'),
+          PROJECTS.find(p => p.id === 'soldier')
         ],
         problems: [
           {
