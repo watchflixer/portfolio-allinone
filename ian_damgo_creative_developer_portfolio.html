@@ -3145,6 +3145,7 @@
       document.getElementById('drawerHighlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
       document.getElementById('drawerStack').innerHTML = p.stack.map(s => `<span class="bento-tag">${s}</span>`).join('');
       document.getElementById('drawerLink').href = p.url;
+      document.getElementById('drawerLink').style.display = p.category === '3d' ? 'none' : '';
 
       drawer.classList.add('open');
       drawerBackdrop.classList.add('open');
